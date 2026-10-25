@@ -1,0 +1,12 @@
+# Red run: a lexicon phrase that ends in an intensifier ("خفقان شديد") matched only that spelling.
+# Engine: src/core/redflags.ts with the و-negator fixes, before the sibling-intensifier change.
+# Command: npx vitest run src/core/redflags.hedge-qualifier.test.ts (failing lines and totals)
+
+     × escalates: خفقان جامد
+     × escalates: مغص فظيع
+     × escalates: ألم رهيب في بطني
+     × escalates: دقات قلبي سريعة أوي
+     × escalates: نزيف رهيب
+     × reads a denial of the phrase with a sibling intensifier as a denial
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  6 failed | 39 passed (45)

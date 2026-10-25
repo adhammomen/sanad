@@ -1,0 +1,49 @@
+--- build ---
+built this run — precache 9 files, build fingerprint 43d328f70f280a70
+
+sanad PWA check — http://localhost:5198 (built app, Chromium 151.0.7922.34)
+
+--- negative control: http://localhost:5199, a bare page with no manifest, no
+    service worker and no icons. A probe that passes here proves nothing. ---
+PASS  control: Chrome finds no manifest (the manifest probe discriminates)
+        Page.getAppManifest url="" errors=0
+INFO  control: Page.getInstallabilityErrors → []
+        it reports NOTHING WRONG with a page that is plainly not installable, so in this
+        Chromium it cannot distinguish an installable app from a blank document. It is
+        reported below for completeness and is NOT counted as evidence. The manifest,
+        icon and offline checks are what carry the claim.
+PASS  control: no service worker controls the bare page
+        navigator.serviceWorker.controller = null
+
+--- the app ---
+PASS  service worker activates
+        state=activated scope=http://localhost:5198/ script=http://localhost:5198/sw.js
+PASS  Chrome fetched and parsed a manifest
+        http://localhost:5198/manifest.webmanifest — 0 non-critical note(s)
+PASS  the manifest meets every installability requirement, field by field
+        name or short_name ✓ (name=سند — استقبال أعراض بالعربي); start_url ✓ (start_url=.); display is a standalone-class mode ✓ (display=standalone); orientation is portrait ✓ (orientation=portrait); an icon of at least 192px ✓ (any: 192, 512); an icon of at least 512px ✓ (any: 192, 512); a maskable icon ✓ (maskable: 192, 512); theme_color and background_color ✓ (theme=#0f6152 background=#f4f5f3)
+PASS  every declared icon downloads and decodes to a non-blank image
+        icon-192.png 192×192 81% opaque; icon-512.png 512×512 82% opaque; icon-maskable-192.png 192×192 100% opaque; icon-maskable-512.png 512×512 100% opaque
+INFO  Page.getInstallabilityErrors → [] — same answer it gave the bare control page, so this line is not evidence
+INFO  beforeinstallprompt fired: false — Chrome gates it behind a user-engagement heuristic that automation does not satisfy, so a miss here is expected and is not counted either way
+PASS  all 9 precached assets are in the cache
+        sanad-43d328f70f280a70 — 9 entries, matching dist/sw.js exactly
+PASS  every file that shipped is precached, bar source maps and the worker
+        10 files in dist/, 9 of them precached; deliberately excluded: sw.js
+PASS  install() precaches all 9 files on its own, before the app is opened
+        9 entries, cached by the install handler alone — this page loaded none of the app, so nothing here arrived incidentally
+
+--- network offline from here ---
+PASS  control: a URL that is not precached fails with the network off
+        GET /__offline-probe.txt → status 504 (504 is the worker's own offline response). Without this the offline checks below could all pass against a live server.
+PASS  reloads and boots with the network off
+        سند — استقبال أعراض بالعربي · Sanad
+PASS  a complete 6-question intake finishes offline
+        14 messages; summary carries all 6 answers with 0 steps marked "not reached" and no escalation — the whole intake ran with the network off
+PASS  red-flag escalation fires offline and closes the intake
+        escalation banners=1, composer present=true hidden=true input disabled=true, announced 215 chars to the assertive region
+        summary opens: "ملخص استقبال الأعراض · Symptom intake summary مُولَّد آليًا من إجاباتك بنصّها — ليس تشخيصً…"
+PASS  cold start in a new tab works offline
+        سند — استقبال أعراض بالعربي · Sanad
+
+ALL CHECKS PASSED

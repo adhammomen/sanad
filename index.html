@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <!--
+      viewport-fit=cover lets the app paint into the notch / home-indicator
+      area; the stylesheet pads content back out with env(safe-area-inset-*).
+      That is the only way an installed standalone app fills the screen
+      without putting text under the cutout.
+
+      interactive-widget=resizes-content makes the on-screen keyboard shrink
+      the *layout* viewport rather than just the visual one, so the shell's
+      100dvh re-lays out and the composer stays above the keys. Browsers that
+      ignore it (iOS Safari) are handled by src/ui/viewport.ts instead.
+
+      No maximum-scale / user-scalable: pinch-zoom is an accessibility right,
+      and the layout is built to survive it.
+    -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <title>سند — استقبال أعراض بالعربي · Sanad</title>
+    <meta
+      name="description"
+      content="عرض تقني لاستقبال الأعراض بالعربي قبل زيارة الطبيب. مش تشخيص ومش نصيحة طبية. A demo Arabic symptom-intake conversation. Not medical advice."
+    />
+
+    <!-- Installable app: manifest, per-theme browser chrome, iOS home icon. -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0f6152" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121512" />
+    <link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png" />
+    <!-- Safari on iOS ignores manifest icons for the home screen. -->
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="سند" />
+
+    <!--
+      data-theme is set to light before paint and corrected by the theme
+      controller on load; keeping a value here avoids an unstyled flash.
+    -->
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>
+      <!-- The app shell locks body scrolling; this fallback is the one thing
+           that can be taller than the screen without it, so it scrolls itself. -->
+      <div
+        style="
+          max-width: 42rem;
+          margin: 2rem auto;
+          padding: 1rem;
+          font-family: sans-serif;
+          max-height: 100%;
+          overflow: auto;
+        "
+      >
+        <h1>سند</h1>
+        <p>
+          <strong>ده مش تشخيص ومش نصيحة طبية.</strong> سند بينظم شكواك في ملخص تقدر توريه
+          للدكتور — مش بيشخّص ومش بيوصف علاج. لو في أعراض خطيرة أو مقلقة، روح الطوارئ فورًا
+          أو اتصل بالإسعاف (123 في مصر).
+        </p>
+        <p>المحادثة محتاجة JavaScript عشان تشتغل. من فضلك فعّله وأعد تحميل الصفحة.</p>
+        <p lang="en" dir="ltr">
+          NOT MEDICAL ADVICE. Sanad is a demo that structures a patient-reported complaint
+          for a clinician to read. It does not diagnose or treat. This page needs JavaScript.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

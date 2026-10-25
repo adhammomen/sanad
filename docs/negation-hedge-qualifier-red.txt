@@ -1,0 +1,33 @@
+# Commit hashes refer to the development history, which is not published; the red state is reproduced by `npx vitest run src/core/redflags.hedge-qualifier.test.ts`, which holds every case below.
+# Red run: hedged, qualified and unfinished denials — engine at commit e252119, against
+# src/core/redflags.hedge-qualifier.test.ts (full Conversation + offlineProvider stack; the file
+# and its describe blocks have since been renamed, and are shown here as they now read). Command:
+#   npx vitest run src/core/redflags.hedge-qualifier.test.ts
+# Failing lines copied verbatim; the 14 passing tests are the guards (genuine denials
+# that must stay denied, and the un-cliticised hedges that already escalated).
+   × a hedge or time word before the negator escalates > escalates: ويمكن مفيش ألم في الصدر
+   × a hedge or time word before the negator escalates > escalates: وامبارح مفيش ألم في الصدر
+   × a hedge or time word before the negator escalates > escalates: والأول مفيش ألم في الصدر
+   × a hedge or time word before the negator escalates > escalates: وياريت مفيش ألم في الصدر
+   × a hedge or time word before the negator escalates > escalates: وافتكرت مفيش ألم في الصدر
+   × a hedge or time word before the negator escalates > escalates: وشكلي مفيش ألم في الصدر
+   × a hedge or time word before the negator escalates > escalates: وساعتها مفيش ألم في الصدر
+   × a hedge or time word before the negator escalates > escalates: وزمان مفيش ألم في الصدر
+   × a hedge or time word before the negator escalates > escalates: وغالبا مفيش ألم في الصدر
+   × a hedge or time word before the negator escalates > escalates: وقتها مفيش ألم في الصدر
+   × a hedge or time word before the negator escalates > escalates: ووقتها مفيش ألم في الصدر
+   × a hedge or time word before the negator escalates > escalates: يمكن، مفيش ألم في الصدر
+   × a hedge or time word before the negator escalates > escalates: وقتها، مفيش ألم في الصدر
+   × a hedge or time word before the negator escalates > escalates: يمكن ومفيش ألم في الصدر
+   × a hedge or time word before the negator escalates > escalates: امبارح ومفيش ألم في الصدر
+   × an intensifier skipped inside a denied phrase escalates > escalates: مفيش ألم شديد في الصدر
+   × an intensifier skipped inside a denied phrase escalates > escalates: ما عنديش ألم شديد في الصدر
+   × an intensifier skipped inside a denied phrase escalates > escalates: مبحسش بألم جامد في صدري
+   × an intensifier skipped inside a denied phrase escalates > escalates: مفيش سخونية ولا ألم جامد في الصدر
+   × a trailing بس / لكن after a denial escalates > escalates: مفيش ألم في الصدر بس
+   × a trailing بس / لكن after a denial escalates > escalates: مفيش ألم في الصدر لكن
+   × a trailing بس / لكن after a denial escalates > escalates: مفيش ألم في الصدر خالص بس
+   × a trailing بس / لكن after a denial escalates > escalates: مفيش ألم في الصدر ولكن
+   × a trailing بس / لكن after a denial escalates > escalates: مفيش ألم في الصدر بس…
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  24 failed | 14 passed (38)

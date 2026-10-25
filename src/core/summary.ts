@@ -1,0 +1,165 @@
+/**
+ * Clinical summary model.
+ *
+ * Turns a finished (or escalated) IntakeSession into the structured,
+ * doctor-facing summary that is the whole point of the intake: every
+ * section carries the patient's own words verbatim, with parsed values
+ * (onset, severity) shown alongside — never instead of — the raw answer.
+ *
+ * Labels are bilingual (Arabic + English) so the same summary reads for
+ * an Arabic-speaking patient showing their phone to a doctor and for a
+ * clinician skimming in English. The renderer output is plain text.
+ */
+
+import {
+  INTAKE_STEPS,
+  type IntakeSession,
+  type IntakeStepId,
+  type SessionStatus,
+} from './intake';
+import type { ParsedDuration } from './parse';
+import type { RedFlagHit } from './redflags';
+
+export interface SummaryField {
+  id: IntakeStepId;
+  labelEn: string;
+  labelAr: string;
+  /** Patient's own words, or null when the intake ended before this step. */
+  answer: string | null;
+  /** Human-readable parsed value when a parser extracted one. */
+  parsedEn: string | null;
+  parsedAr: string | null;
+}
+
+export interface ClinicalSummary {
+  status: SessionStatus;
+  fields: SummaryField[];
+  /** Escalating hits that ended the intake (empty unless escalated). */
+  redFlags: RedFlagHit[];
+  /** Red-flag symptoms the patient explicitly denied. */
+  pertinentNegatives: RedFlagHit[];
+}
+
+const ARABIC_INDIC = '٠١٢٣٤٥٦٧٨٩';
+
+/** Render a number with Arabic-Indic digits for the Arabic strings. */
+function arabicDigits(n: number): string {
+  return String(n)
+    .split('')
+    .map((c) => (/\d/.test(c) ? ARABIC_INDIC[Number(c)] : c))
+    .join('');
+}
+
+interface UnitForms {
+  en: string;
+  /** [singular phrase for 1, dual, plural for 3–10, singular noun for 11+] */
+  ar: [string, string, string, string];
+}
+
+const DURATION_FORMS: Record<ParsedDuration['unit'], UnitForms> = {
+  hour: { en: 'hour', ar: ['ساعة واحدة', 'ساعتين', 'ساعات', 'ساعة'] },
+  day: { en: 'day', ar: ['يوم واحد', 'يومين', 'أيام', 'يوم'] },
+  week: { en: 'week', ar: ['أسبوع واحد', 'أسبوعين', 'أسابيع', 'أسبوع'] },
+  month: { en: 'month', ar: ['شهر واحد', 'شهرين', 'شهور', 'شهر'] },
+  year: { en: 'year', ar: ['سنة واحدة', 'سنتين', 'سنين', 'سنة'] },
+};
+
+/** "2 days" / "يومين" — Arabic follows number–noun agreement. */
+export function formatDuration(d: ParsedDuration): { en: string; ar: string } {
+  const forms = DURATION_FORMS[d.unit];
+  const en = `${d.value} ${forms.en}${d.value === 1 ? '' : 's'}`;
+  const [one, two, few, many] = forms.ar;
+  let ar: string;
+  if (d.value === 1) ar = one;
+  else if (d.value === 2) ar = two;
+  else if (d.value <= 10) ar = `${arabicDigits(d.value)} ${few}`;
+  else ar = `${arabicDigits(d.value)} ${many}`;
+  return { en, ar };
+}
+
+export function formatSeverity(score: number): { en: string; ar: string } {
+  return { en: `${score}/10`, ar: `${arabicDigits(score)} من ١٠` };
+}
+
+/** Build the structured summary from a session in any state. */
+export function buildSummary(session: IntakeSession): ClinicalSummary {
+  const fields: SummaryField[] = INTAKE_STEPS.map((step) => {
+    const answer = session.answers[step.id] ?? null;
+    let parsedEn: string | null = null;
+    let parsedAr: string | null = null;
+    if (step.id === 'onset' && session.onset !== null) {
+      ({ en: parsedEn, ar: parsedAr } = formatDuration(session.onset));
+    }
+    if (step.id === 'severity' && session.severityScore !== null) {
+      ({ en: parsedEn, ar: parsedAr } = formatSeverity(session.severityScore));
+    }
+    return {
+      id: step.id,
+      labelEn: step.labelEn,
+      labelAr: step.labelAr,
+      answer,
+      parsedEn,
+      parsedAr,
+    };
+  });
+
+  return {
+    status: session.status,
+    fields,
+    redFlags: session.redFlags,
+    pertinentNegatives: session.pertinentNegatives,
+  };
+}
+
+const HEADER_AR = 'ملخص استقبال الأعراض';
+const HEADER_EN = 'SYMPTOM INTAKE SUMMARY';
+
+const FRAMING_AR = 'مُولَّد آليًا من إجابات المريض بنصّها — ليس تشخيصًا وليس نصيحة طبية.';
+const FRAMING_EN =
+  'Auto-generated from patient-reported answers, quoted verbatim. Not a diagnosis. Not medical advice.';
+
+const NOT_REACHED_AR = 'لم يصل الاستقبال لهذا السؤال';
+const NOT_REACHED_EN = 'not reached — intake escalated first';
+
+/**
+ * Render the summary as plain bilingual text, suitable for a <pre> block,
+ * a printout, or copy-paste into a chart note.
+ */
+export function renderSummaryText(summary: ClinicalSummary): string {
+  const lines: string[] = [];
+  lines.push(`${HEADER_AR} · ${HEADER_EN}`);
+  lines.push(FRAMING_AR);
+  lines.push(FRAMING_EN);
+  lines.push('');
+
+  if (summary.redFlags.length > 0) {
+    lines.push('⚠ أعلام حمراء — تم إنهاء الاستقبال · RED FLAGS — intake escalated:');
+    for (const hit of summary.redFlags) {
+      lines.push(`  • ${hit.labelAr} · ${hit.labelEn} [${hit.severity}]`);
+    }
+    lines.push('');
+  }
+
+  for (const field of summary.fields) {
+    lines.push(`${field.labelAr} · ${field.labelEn}:`);
+    if (field.answer === null) {
+      lines.push(`  — ${NOT_REACHED_AR} · ${NOT_REACHED_EN}`);
+    } else {
+      lines.push(`  «${field.answer}»`);
+      if (field.parsedEn !== null && field.parsedAr !== null) {
+        lines.push(`  = ${field.parsedAr} · ${field.parsedEn}`);
+      }
+    }
+    lines.push('');
+  }
+
+  if (summary.pertinentNegatives.length > 0) {
+    lines.push('نفي صريح من المريض · Pertinent negatives (explicitly denied):');
+    for (const hit of summary.pertinentNegatives) {
+      lines.push(`  • ${hit.labelAr} · ${hit.labelEn} — denied`);
+    }
+    lines.push('');
+  }
+
+  return lines.join('\n').trimEnd() + '\n';
+}

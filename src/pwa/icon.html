@@ -1,0 +1,101 @@
+<!doctype html>
+<!--
+  Source of truth for every app icon.
+
+  This is a real page, not a design file: `npm run icons` opens it in Chromium
+  at each required size and screenshots it, so the PNGs in `public/icons/`
+  cannot drift from the mark. Regenerate rather than editing the PNGs.
+
+  Query string:
+    ?size=<px>              square viewport, set by the capture script
+    &variant=any|maskable   `any` draws a rounded tile with breathing room
+                            (the OS shows it as-is); `maskable` is full-bleed
+                            with the wordmark kept inside the 80% safe circle
+                            so an aggressive platform mask cannot clip it.
+
+  The wordmark is the Arabic name سند set in the same font stack the app uses.
+-->
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>sanad icon</title>
+    <style>
+      :root {
+        /* Same accent/background tokens as src/ui/styles.css (light theme). */
+        --accent: #0f6152;
+        --accent-deep: #0a463c;
+        --ink: #ffffff;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+      }
+
+      .icon {
+        inline-size: 100vw;
+        block-size: 100vh;
+        display: grid;
+        place-items: center;
+        /* Everything scales off the viewport so one stylesheet serves 32px
+           through 512px without per-size tuning. */
+        font-size: 100vmin;
+      }
+
+      .tile {
+        inline-size: 100%;
+        block-size: 100%;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(
+          circle at 30% 22%,
+          var(--accent) 0%,
+          var(--accent-deep) 100%
+        );
+      }
+
+      /* `any` icons are drawn by the OS exactly as supplied, so the tile
+         needs its own rounded corners and margin. */
+      [data-variant='any'] .tile {
+        inline-size: 92%;
+        block-size: 92%;
+        border-radius: 22%;
+      }
+
+      /* `maskable` icons are cropped by the platform to anything from a
+         square to a circle; the tile bleeds to the edge and the mark stays
+         well inside the guaranteed-safe centre circle. */
+      [data-variant='maskable'] .tile {
+        border-radius: 0;
+      }
+
+      .mark {
+        color: var(--ink);
+        font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, 'Arial', sans-serif;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0;
+        /* Optical centring: Arabic sits high in its em box. */
+        transform: translateY(-0.04em);
+      }
+
+      [data-variant='any'] .mark {
+        font-size: 0.46em;
+      }
+
+      [data-variant='maskable'] .mark {
+        font-size: 0.36em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="icon"><div class="tile"><span class="mark">سند</span></div></div>
+    <script>
+      const variant = new URLSearchParams(location.search).get('variant') ?? 'any';
+      document.documentElement.dataset.variant =
+        variant === 'maskable' ? 'maskable' : 'any';
+    </script>
+  </body>
+</html>

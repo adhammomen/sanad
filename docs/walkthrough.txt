@@ -1,0 +1,46 @@
+sanad recorded walkthrough — http://localhost:5196 (built app, Chromium 151.0.7922.34)
+viewport 390×844 portrait, touch + mobile emulation, locale ar-EG, recorded at 780×1688
+built this run — build fingerprint 43d328f70f280a70
+PASS  the app really escalated while it was being recorded
+        live DOM at the escalation beat: composer hidden=true disabled=true; red flags in the summary: ألم أو ضغط في الصدر · Chest pain or pressure [emergency] | صعوبة شديدة في التنفس · Severe difficulty breathing [emergency]
+PASS  a complete intake ran to its summary first, in the same take
+        14 messages in the first conversation (6 answers), then 4 in the escalated one
+
+--- capture ---
+Playwright raw: vp8 780×1688 44.7s, 1118 frames
+ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+
+--- encode ---
+
+--- outputs (ffprobe, on the encoded files) ---
+VP9 / webm   vp9 780×1688 yuv420p 44.7s 1118 frames 2412 kB  docs/video/walkthrough.webm
+PASS  VP9 / webm: decodes end to end with no errors
+        ffmpeg -v error -f null - printed nothing
+PASS  VP9 / webm: portrait, 780×1688, yuv420p
+        780×1688 yuv420p (aspect 0.462)
+PASS  VP9 / webm: the encode is not truncated — it reaches the last marked beat
+        44.7s of encoded video vs last beat "the escalated summary, with the red flag named at the top" marked at 0:42.2 of wall-clock recording
+H.264 / mp4  h264 780×1688 yuv420p 44.7s 1118 frames 2299 kB  docs/video/walkthrough.mp4
+PASS  H.264 / mp4: decodes end to end with no errors
+        ffmpeg -v error -f null - printed nothing
+PASS  H.264 / mp4: portrait, 780×1688, yuv420p
+        780×1688 yuv420p (aspect 0.462)
+PASS  H.264 / mp4: the encode is not truncated — it reaches the last marked beat
+        44.7s of encoded video vs last beat "the escalated summary, with the red flag named at the top" marked at 0:42.2 of wall-clock recording
+poster       mjpeg 780×1688 108 kB  cut from the mp4 at 0:11.8  docs/video/walkthrough-poster.jpg
+        provenance: cut from docs/video/walkthrough.mp4 by seeking to 0:11.8, so it is a frame of the delivered file rather than a separate capture staged to look like one.
+PASS  the frame is not a 390px app padded into a 780px box
+        bottom fifth of the frame: luma 4–255 (flat padding would be a single value). This rules out the padding regression; it does not by itself distinguish a true 2× render from an upscale — the browser-level --force-device-scale-factor=2 is what produces the former.
+filmstrip    1560×562 203 kB  6 marked frames  docs/img/walkthrough-filmstrip.jpg
+
+--- what is on screen, and when ---
+  0:00.1  app open — disclaimer and the first question on screen
+  0:02.4  the not-medical-advice disclosure opened
+  0:11.8  mid-intake — a real conversation in Egyptian Arabic
+  0:23.7  the intake completes and the doctor-facing summary opens
+  0:27.3  the summary read to the end — quoted answers, pertinent negatives
+  0:30.2  start over
+  0:37.0  the red-flag message itself: go to emergency care, now
+  0:42.2  the escalated summary, with the red flag named at the top
+
+ALL CHECKS PASSED

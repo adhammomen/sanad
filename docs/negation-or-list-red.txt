@@ -1,0 +1,24 @@
+# Commit hashes refer to the development history, which is not published; the red state is reproduced by `npm run negation:sweep`, which holds every case below.
+# Red run: the whole-clause engine (uncommitted working tree after 0f4eb7e), before
+# ولا-list items and reported speech were fixed. Captured by a vite-node probe calling
+# scanRedFlags(); the probe's cases are the first 47 entries of NEGATION_SWEEP_OR_LIST. Lines copied verbatim;
+# the 38 PASS lines are omitted.
+FALSE-NEGATION	escalate	negate	suicidal-ideation	[ولا = or, uncertainty] مفيش أفكار انتحارية ولا أنا عارف
+FALSE-NEGATION	escalate	negate	severe-dyspnea	[ولا = or maybe I do] معنديش ضيق في التنفس ولا يمكن عندي
+FALSE-NEGATION	escalate	negate	chest-pain	[ولا فيه = or is there] مفيش ألم في الصدر ولا فيه
+FALSE-NEGATION	escalate	negate	chest-pain	[ولا كان = or was there] مفيش ألم في الصدر ولا كان
+FALSE-NEGATION	escalate	negate	severe-bleeding	[ولا يمكن = or maybe] مفيش نزيف شديد ولا يمكن
+FALSE-NEGATION	escalate	negate	suicidal-ideation	[ولا ساعات = or sometimes] معنديش أفكار انتحارية ولا ساعات
+FALSE-NEGATION	escalate	negate	chest-pain	[reported, prior clause] الدكتور قال كده، مفيش ألم في الصدر
+FALSE-NEGATION	escalate	negate	chest-pain	[reported, prior clause] بيقولوا إني كويس، مفيش ألم في الصدر
+FALSE-NEGATION	escalate	negate	severe-dyspnea	[reported with colon] مراتي بتقول: مفيش ضيق في التنفس
+total 47, failing 9
+
+# Follow-up probes, same engine:
+["chest-pain:NEG"] مفيش ألم في الصدر، ولا يمكن فيه        <- 10th false negation
+["chest-pain:NEG"] مفيش ألم في الصدر. ومفيش غيره          <- ambiguous, now escalates
+["chest-pain:ESC","severe-dyspnea:ESC"] مفيش ألم في الصدر ولا ضيق في التنفس   <- over-escalation, now a denial
+
+# Found while fixing the above (intermediate engine, allowlisted list items):
+["severe-bleeding:NEG"] مفيش سخونية ولا نزيف مش بيقف      <- negator inside the phrase
+["chest-pain:ESC","severe-dyspnea:NEG"] مفيش ألم في الصدر ولا بختنق   <- verbal phrase ends a ولا-list

@@ -1,0 +1,53 @@
+# Commit hashes refer to the development history, which is not published; the red state is reproduced by `npx vitest run src/core/redflags.clitic-negator.test.ts`, which holds every case below.
+# Red run: the و-negator lead-in accepted any word not on a short denylist.
+# Engine: src/ at 621489e (unchanged). Command: npx vitest run src/core/redflags.clitic-negator.test.ts
+
+     × escalates: من يومين ومفيش ألم في الصدر
+     × escalates: الصبح ومفيش ألم في الصدر
+     × escalates: بعد كده ومفيش ألم في الصدر
+     × escalates: مرات ومفيش ألم في الصدر
+     × escalates: بالليل ومفيش ألم في الصدر
+     × escalates: لما بمشي ومفيش ألم في الصدر
+     × escalates: الاسبوع اللي فات ومفيش ألم في الصدر
+     × escalates: بعد الجري ومفيش ضيق في التنفس
+     × escalates: على ما أظن ومفيش ألم في الصدر
+     × escalates: أظن ومفيش ألم في الصدر
+     × escalates: بعتقد كده ومفيش ألم في الصدر
+     × escalates: المفروض كده ومفيش ألم في الصدر
+     × escalates: مراتي بتقول كده ومفيش ألم في الصدر
+     × escalates: حسب كلام الدكتور ومفيش ألم في الصدر
+     × escalates: الدكتور بيقولي كده ومفيش ألم في الصدر
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  15 failed | 6 passed (21)
+
+# Same engine, npm run negation:sweep with the new cases (exit 1):
+# 744 cases: 667 must escalate (reported or ambiguous), 77 are genuine denials that must be recorded as negatives
+# false negations: 27 · missed denials: 0 · phrase not found: 0 · accepted over-escalations: 15
+FAIL — FALSE NEGATION    negated    chest-pain             [time frame before a و-negator] من يومين ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [time frame in the previous clause] من يومين، مفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [time frame before a و-negator] الصبح ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [time frame in the previous clause] الصبح، مفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [time frame before a و-negator] بعد كده ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [time frame in the previous clause] بعد كده، مفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [time frame before a و-negator] مرات ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [time frame in the previous clause] مرات، مفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [time frame before a و-negator] بالليل ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [time frame in the previous clause] بالليل، مفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [time frame before a و-negator] لما بمشي ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [time frame in the previous clause] لما بمشي، مفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [time frame before a و-negator] الاسبوع اللي فات ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [time frame in the previous clause] الاسبوع اللي فات، مفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [time frame before a و-negator] بعد الجري ومفيش ضيق في التنفس
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [time frame in the previous clause] بعد الجري، مفيش ضيق في التنفس
+FAIL — FALSE NEGATION    negated    chest-pain             [hedge before a و-negator] على ما أظن ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [hedge in the previous clause] على ما أظن، مفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [hedge before a و-negator] أظن ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [hedge in the previous clause] أظن، مفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [hedge before a و-negator] بعتقد كده ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [hedge before a و-negator] المفروض كده ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [reported speech before a و-negator] مراتي بتقول كده ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [reported speech before a و-negator] حسب كلام الدكتور ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [reported speech before a و-negator] الدكتور بيقولي كده ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [time frame of an earlier symptom] عندي كحة من يومين، مفيش ألم في الصدر  — over-escalation (accepted)
+FAIL — FALSE NEGATION    negated    chest-pain             [time frame before a و-negator] عندي كحة من يومين ومفيش ألم في الصدر  — over-escalation (accepted)

@@ -1,0 +1,991 @@
+{
+  "lighthouseVersion": "13.4.1",
+  "requestedUrl": "http://localhost:5197/",
+  "finalDisplayedUrl": "http://localhost:5197/",
+  "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+  "formFactor": "mobile",
+  "screenEmulation": {
+    "mobile": true,
+    "width": 412,
+    "height": 823,
+    "deviceScaleFactor": 1.75,
+    "disabled": false
+  },
+  "appBuildFingerprint": "43d328f70f280a70",
+  "scoreFloors": {
+    "performance": 90,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 90,
+    "agentic-browsing": 60
+  },
+  "categories": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 91,
+    "agentic-browsing": 67
+  },
+  "audits": [
+    {
+      "id": "accesskeys",
+      "title": "`[accesskey]` values are unique",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "agent-accessibility-tree",
+      "title": "Accessibility tree is well-formed",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "aria-allowed-attr",
+      "title": "`[aria-*]` attributes match their roles",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "aria-allowed-role",
+      "title": "Uses ARIA roles only on compatible elements",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "aria-command-name",
+      "title": "`button`, `link`, and `menuitem` elements have accessible names",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "aria-conditional-attr",
+      "title": "ARIA attributes are used as specified for the element's role",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "aria-deprecated-role",
+      "title": "Deprecated ARIA roles were not used",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "aria-dialog-name",
+      "title": "Elements with `role=\"dialog\"` or `role=\"alertdialog\"` have accessible names.",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "aria-hidden-body",
+      "title": "`[aria-hidden=\"true\"]` is not present on the document `<body>`",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "aria-hidden-focus",
+      "title": "`[aria-hidden=\"true\"]` elements do not contain focusable descendents",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "aria-input-field-name",
+      "title": "ARIA input fields have accessible names",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "aria-meter-name",
+      "title": "ARIA `meter` elements have accessible names",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "aria-progressbar-name",
+      "title": "ARIA `progressbar` elements have accessible names",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "aria-prohibited-attr",
+      "title": "Elements use only permitted ARIA attributes",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "aria-required-attr",
+      "title": "`[role]`s have all required `[aria-*]` attributes",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "aria-required-children",
+      "title": "Elements with an ARIA `[role]` that require children to contain a specific `[role]` have all required children.",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "aria-required-parent",
+      "title": "`[role]`s are contained by their required parent element",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "aria-roles",
+      "title": "`[role]` values are valid",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "aria-text",
+      "title": "Elements with the `role=text` attribute do not have focusable descendents.",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "aria-toggle-field-name",
+      "title": "ARIA toggle fields have accessible names",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "aria-tooltip-name",
+      "title": "ARIA `tooltip` elements have accessible names",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "aria-treeitem-name",
+      "title": "ARIA `treeitem` elements have accessible names",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "aria-valid-attr",
+      "title": "`[aria-*]` attributes are valid and not misspelled",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "aria-valid-attr-value",
+      "title": "`[aria-*]` attributes have valid values",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "autocomplete-valid",
+      "title": "`autocomplete` attributes are used correctly",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "baseline",
+      "title": "Baseline Features",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "bf-cache",
+      "title": "Page didn't prevent back/forward cache restoration",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "bootup-time",
+      "title": "JavaScript execution time",
+      "score": 1,
+      "mode": "metricSavings"
+    },
+    {
+      "id": "button-name",
+      "title": "Buttons have an accessible name",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "bypass",
+      "title": "The page contains a heading, skip link, or landmark region",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "score": 1,
+      "mode": "metricSavings"
+    },
+    {
+      "id": "canonical",
+      "title": "Document has a valid `rel=canonical`",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "charset",
+      "title": "Properly defines charset",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "clickjacking-mitigation",
+      "title": "Mitigate clickjacking with XFO or CSP",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "cls-culprits-insight",
+      "title": "Layout shift culprits",
+      "score": 1,
+      "mode": "numeric"
+    },
+    {
+      "id": "color-contrast",
+      "title": "Background and foreground colors have a sufficient contrast ratio",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "crawlable-anchors",
+      "title": "Links are crawlable",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "csp-xss",
+      "title": "Ensure CSP is effective against XSS attacks",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "cumulative-layout-shift",
+      "title": "Cumulative Layout Shift",
+      "score": 1,
+      "mode": "numeric"
+    },
+    {
+      "id": "custom-controls-labels",
+      "title": "Custom controls have associated labels",
+      "score": null,
+      "mode": "manual"
+    },
+    {
+      "id": "custom-controls-roles",
+      "title": "Custom controls have ARIA roles",
+      "score": null,
+      "mode": "manual"
+    },
+    {
+      "id": "definition-list",
+      "title": "`<dl>`'s contain only properly-ordered `<dt>` and `<dd>` groups, `<script>`, `<template>` or `<div>` elements.",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "deprecations",
+      "title": "Avoids deprecated APIs",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "diagnostics",
+      "title": "Diagnostics",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "dlitem",
+      "title": "Definition list items are wrapped in `<dl>` elements",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "doctype",
+      "title": "Page has the HTML doctype",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 1,
+      "mode": "metricSavings"
+    },
+    {
+      "id": "document-title",
+      "title": "Document has a `<title>` element",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "dom-size-insight",
+      "title": "Optimize DOM size",
+      "score": 1,
+      "mode": "numeric"
+    },
+    {
+      "id": "duplicate-id-aria",
+      "title": "ARIA IDs are unique",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "duplicated-javascript-insight",
+      "title": "Duplicated JavaScript",
+      "score": 1,
+      "mode": "metricSavings"
+    },
+    {
+      "id": "empty-heading",
+      "title": "All heading elements contain content.",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "errors-in-console",
+      "title": "No browser errors logged to the console",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "final-screenshot",
+      "title": "Final Screenshot",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "first-contentful-paint",
+      "title": "First Contentful Paint",
+      "score": 1,
+      "mode": "numeric"
+    },
+    {
+      "id": "focus-traps",
+      "title": "User focus is not accidentally trapped in a region",
+      "score": null,
+      "mode": "manual"
+    },
+    {
+      "id": "focusable-controls",
+      "title": "Interactive controls are keyboard focusable",
+      "score": null,
+      "mode": "manual"
+    },
+    {
+      "id": "font-display-insight",
+      "title": "Font display",
+      "score": 1,
+      "mode": "metricSavings"
+    },
+    {
+      "id": "forced-reflow-insight",
+      "title": "Forced reflow",
+      "score": 1,
+      "mode": "numeric"
+    },
+    {
+      "id": "form-field-multiple-labels",
+      "title": "No form fields have multiple labels",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "frame-title",
+      "title": "`<frame>` or `<iframe>` elements have a title",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "geolocation-on-start",
+      "title": "Avoids requesting the geolocation permission on page load",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "has-hsts",
+      "title": "Use a strong HSTS policy",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "heading-order",
+      "title": "Heading elements appear in a sequentially-descending order",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "hreflang",
+      "title": "Document has a valid `hreflang`",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "html-has-lang",
+      "title": "`<html>` element has a `[lang]` attribute",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "html-lang-valid",
+      "title": "`<html>` element has a valid value for its `[lang]` attribute",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "html-xml-lang-mismatch",
+      "title": "`<html>` element has an `[xml:lang]` attribute with the same base language as the `[lang]` attribute.",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "http-status-code",
+      "title": "Page has successful HTTP status code",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "identical-links-same-purpose",
+      "title": "Identical links have the same purpose.",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "image-alt",
+      "title": "Image elements have `[alt]` attributes",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "image-aspect-ratio",
+      "title": "Displays images with correct aspect ratio",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "score": 1,
+      "mode": "metricSavings"
+    },
+    {
+      "id": "image-redundant-alt",
+      "title": "Image elements do not have `[alt]` attributes that are redundant text.",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "image-size-responsive",
+      "title": "Serves images with appropriate resolution",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "inp-breakdown-insight",
+      "title": "INP breakdown",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "input-button-name",
+      "title": "Input buttons have discernible text.",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "input-image-alt",
+      "title": "`<input type=\"image\">` elements have `[alt]` text",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "inspector-issues",
+      "title": "No issues in the `Issues` panel in Chrome Devtools",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "interactive",
+      "title": "Time to Interactive",
+      "score": 1,
+      "mode": "numeric"
+    },
+    {
+      "id": "interactive-element-affordance",
+      "title": "Interactive elements indicate their purpose and state",
+      "score": null,
+      "mode": "manual"
+    },
+    {
+      "id": "is-crawlable",
+      "title": "Page isn’t blocked from indexing",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "is-on-https",
+      "title": "Uses HTTPS",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "js-libraries",
+      "title": "Detected JavaScript libraries",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "label",
+      "title": "Form elements have associated labels",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "label-content-name-mismatch",
+      "title": "Elements with visible text labels have matching accessible names.",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "landmark-one-main",
+      "title": "Document has a main landmark.",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 1,
+      "mode": "numeric"
+    },
+    {
+      "id": "layout-shifts",
+      "title": "Avoid large layout shifts",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "lcp-breakdown-insight",
+      "title": "LCP breakdown",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "lcp-discovery-insight",
+      "title": "LCP request discovery",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 1,
+      "mode": "metricSavings"
+    },
+    {
+      "id": "link-in-text-block",
+      "title": "Links are distinguishable without relying on color.",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "link-name",
+      "title": "Links have a discernible name",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "link-text",
+      "title": "Links have descriptive text",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "list",
+      "title": "Lists contain only `<li>` elements and script supporting elements (`<script>` and `<template>`).",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "listitem",
+      "title": "List items (`<li>`) are contained within `<ul>`, `<ol>` or `<menu>` parent elements",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "llms-txt",
+      "title": "llms.txt does not follow recommendations",
+      "score": 0,
+      "mode": "binary"
+    },
+    {
+      "id": "logical-tab-order",
+      "title": "The page has a logical tab order",
+      "score": null,
+      "mode": "manual"
+    },
+    {
+      "id": "long-tasks",
+      "title": "Avoid long main-thread tasks",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "main-thread-tasks",
+      "title": "Tasks",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "mainthread-work-breakdown",
+      "title": "Minimizes main-thread work",
+      "score": 1,
+      "mode": "metricSavings"
+    },
+    {
+      "id": "managed-focus",
+      "title": "The user's focus is directed to new content added to the page",
+      "score": null,
+      "mode": "manual"
+    },
+    {
+      "id": "max-potential-fid",
+      "title": "Max Potential First Input Delay",
+      "score": 1,
+      "mode": "numeric"
+    },
+    {
+      "id": "meta-description",
+      "title": "Document has a meta description",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "meta-refresh",
+      "title": "The document does not use `<meta http-equiv=\"refresh\">`",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "meta-viewport",
+      "title": "`[user-scalable=\"no\"]` is not used in the `<meta name=\"viewport\">` element and the `[maximum-scale]` attribute is not less than 5.",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "metrics",
+      "title": "Metrics",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "modern-http-insight",
+      "title": "Modern HTTP",
+      "score": 1,
+      "mode": "metricSavings"
+    },
+    {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "mode": "numeric"
+    },
+    {
+      "id": "network-requests",
+      "title": "Network Requests",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "network-rtt",
+      "title": "Network Round Trip Times",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "network-server-latency",
+      "title": "Server Backend Latencies",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "non-composited-animations",
+      "title": "Avoid non-composited animations",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "notification-on-start",
+      "title": "Avoids requesting the notification permission on page load",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "object-alt",
+      "title": "`<object>` elements have alternate text",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "offscreen-content-hidden",
+      "title": "Offscreen content is hidden from assistive technology",
+      "score": null,
+      "mode": "manual"
+    },
+    {
+      "id": "origin-isolation",
+      "title": "Ensure proper origin isolation with COOP",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "paste-preventing-inputs",
+      "title": "Allows users to paste into input fields",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "presentation-role-conflict",
+      "title": "Elements with `role=\"none\"` or `role=\"presentation\"` do not have conflicts",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 1,
+      "mode": "metricSavings"
+    },
+    {
+      "id": "redirects-http",
+      "title": "Redirects HTTP traffic to HTTPS",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "mode": "metricSavings"
+    },
+    {
+      "id": "resource-summary",
+      "title": "Resources Summary",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "robots-txt",
+      "title": "robots.txt is not valid",
+      "score": 0,
+      "mode": "binary"
+    },
+    {
+      "id": "screenshot-thumbnails",
+      "title": "Screenshot Thumbnails",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "script-treemap-data",
+      "title": "Script Treemap Data",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "select-name",
+      "title": "Select elements have associated label elements.",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "server-response-time",
+      "title": "Initial server response time was short",
+      "score": 1,
+      "mode": "metricSavings"
+    },
+    {
+      "id": "skip-link",
+      "title": "Skip links are focusable.",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "speed-index",
+      "title": "Speed Index",
+      "score": 1,
+      "mode": "numeric"
+    },
+    {
+      "id": "structured-data",
+      "title": "Structured data is valid",
+      "score": null,
+      "mode": "manual"
+    },
+    {
+      "id": "svg-img-alt",
+      "title": "SVG elements with an `img` role have an accessible text alternative",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "tabindex",
+      "title": "No element has a `[tabindex]` value greater than 0",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "table-duplicate-name",
+      "title": "Tables have different content in the summary attribute and `<caption>`.",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "table-fake-caption",
+      "title": "Tables use `<caption>` instead of cells with the `[colspan]` attribute to indicate a caption.",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "target-size",
+      "title": "Touch targets have sufficient size and spacing.",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "td-has-header",
+      "title": "`<td>` elements in a large `<table>` have one or more table headers.",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "td-headers-attr",
+      "title": "Cells in a `<table>` element that use the `[headers]` attribute refer to table cells within the same table.",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "th-has-data-cells",
+      "title": "`<th>` elements and elements with `[role=\"columnheader\"/\"rowheader\"]` have data cells they describe.",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "third-parties-insight",
+      "title": "3rd parties",
+      "score": 1,
+      "mode": "numeric"
+    },
+    {
+      "id": "third-party-cookies",
+      "title": "Avoids third-party cookies",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "total-blocking-time",
+      "title": "Total Blocking Time",
+      "score": 1,
+      "mode": "numeric"
+    },
+    {
+      "id": "total-byte-weight",
+      "title": "Avoids enormous network payloads",
+      "score": 1,
+      "mode": "metricSavings"
+    },
+    {
+      "id": "trusted-types-xss",
+      "title": "Mitigate DOM-based XSS with Trusted Types",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "unminified-css",
+      "title": "Minify CSS",
+      "score": 1,
+      "mode": "metricSavings"
+    },
+    {
+      "id": "unminified-javascript",
+      "title": "Minify JavaScript",
+      "score": 1,
+      "mode": "metricSavings"
+    },
+    {
+      "id": "unsized-images",
+      "title": "Image elements have explicit `width` and `height`",
+      "score": 1,
+      "mode": "metricSavings"
+    },
+    {
+      "id": "unused-css-rules",
+      "title": "Reduce unused CSS",
+      "score": 1,
+      "mode": "metricSavings"
+    },
+    {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 1,
+      "mode": "metricSavings"
+    },
+    {
+      "id": "use-landmarks",
+      "title": "HTML5 landmark elements are used to improve navigation",
+      "score": null,
+      "mode": "manual"
+    },
+    {
+      "id": "user-timings",
+      "title": "User Timing marks and measures",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "valid-lang",
+      "title": "`[lang]` attributes have a valid value",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "valid-source-maps",
+      "title": "Page has valid source maps",
+      "score": 1,
+      "mode": "binary"
+    },
+    {
+      "id": "video-caption",
+      "title": "`<video>` elements contain a `<track>` element with `[kind=\"captions\"]`",
+      "score": null,
+      "mode": "notApplicable"
+    },
+    {
+      "id": "viewport-insight",
+      "title": "Optimize viewport for mobile",
+      "score": 1,
+      "mode": "numeric"
+    },
+    {
+      "id": "visual-order-follows-dom",
+      "title": "Visual order on the page follows DOM order",
+      "score": null,
+      "mode": "manual"
+    },
+    {
+      "id": "webmcp-form-coverage",
+      "title": "WebMCP form coverage",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "webmcp-registered-tools",
+      "title": "WebMCP tools registered",
+      "score": 1,
+      "mode": "informative"
+    },
+    {
+      "id": "webmcp-schema-validity",
+      "title": "WebMCP schemas are valid",
+      "score": null,
+      "mode": "notApplicable"
+    }
+  ]
+}

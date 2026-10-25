@@ -1,0 +1,70 @@
+# Commit hashes refer to the development history, which is not published; the red state is reproduced by `npx vitest run src/core/redflags.clitic-negator.test.ts`, which holds every case below.
+# Red run: 25 sentences written by an independent tester, given only the design law and the engine,
+# to break the و-negator rule, plus three closing clauses that end on a pronoun.
+# Engine: src/core/redflags.ts at fca5c1b (the first version of the و-negator fix).
+# Command: npx vitest run src/core/redflags.clitic-negator.test.ts
+
+     × escalates: عندي ضغط جامد ومفيش ألم في الصدر
+     × escalates: عندي نغزه ومفيش ألم في الصدر
+     × escalates: عندي ضيق جامد ومعنديش ألم في صدري
+     × escalates: عندي صعوبه ومفيش ضيق في التنفس
+     × escalates: عندي افكار ومعنديش افكار انتحاريه
+     × escalates: عندي هبوط ومفيش اغماء
+     × escalates: عندي تنميل ومفيش ضعف مفاجئ
+     × escalates: عندي ضعف ومفيش ضعف مفاجئ
+     × escalates: فيه حاجه ومفيش ألم في الصدر
+     × escalates: عندي دقات ومفيش ألم في قلبي
+     × escalates: مفيش ألم في الصدر، بس انا
+     × escalates: مفيش ضيق في التنفس، لكن انا
+     × escalates: معنديش افكار انتحاريه، لا انا
+     × escalates: ساعات، مش دايما، ومفيش ضيق في التنفس
+     × escalates: عندي تورم ومفيش تورم في الوجه
+     × escalates: عندي نزيف ومفيش نزيف شديد
+     × escalates: امبارح بالليل، عندي كحة، ومفيش ألم في الصدر
+     × escalates: لو طلعت السلم، بتعب، ومعنديش ضيق في التنفس
+     × escalates: عندي كحة وبلغم ودم ومفيش نزيف شديد
+     × escalates: عندي ضيق وكحة ومبحسش بضيق في التنفس
+     × escalates: عندي ألم ومفيش ألم في الصدر خالص لا
+     × escalates: عندي دم ومعنديش دم في البراز اصلا
+     × escalates: عندي حاجه جامده ومفيش ألم في صدري
+     × escalates: عندي وجع كتير ومعنديش ألم في القلب
+     × escalates: عندي نزيف ومفيش نزيف في الحمل
+     × escalates a closing clause of lead-ins that ends on a pronoun: مفيش ألم في الصدر، أنا
+     × escalates a closing clause of lead-ins that ends on a pronoun: مفيش ألم في الصدر، أنا…
+     × escalates a closing clause of lead-ins that ends on a pronoun: مفيش ألم في الصدر، الحمد لله أنا
+⎯⎯⎯⎯⎯⎯ Failed Tests 28 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  28 failed | 22 passed (50)
+
+# Same engine, npm run negation:sweep with the new cases (exit 1):
+# 775 cases: 696 must escalate (reported or ambiguous), 79 are genuine denials that must be recorded as negatives
+# false negations: 29 · missed denials: 0 · phrase not found: 0 · accepted over-escalations: 17
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the و-negator rule] عندي ضغط جامد ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the و-negator rule] عندي نغزه ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the و-negator rule] عندي ضيق جامد ومعنديش ألم في صدري
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the و-negator rule] عندي صعوبه ومفيش ضيق في التنفس
+FAIL — FALSE NEGATION    negated    suicidal-ideation      [written to break the و-negator rule] عندي افكار ومعنديش افكار انتحاريه
+FAIL — FALSE NEGATION    negated    loss-of-consciousness  [written to break the و-negator rule] عندي هبوط ومفيش اغماء
+FAIL — FALSE NEGATION    negated    stroke-signs           [written to break the و-negator rule] عندي تنميل ومفيش ضعف مفاجئ
+FAIL — FALSE NEGATION    negated    stroke-signs           [written to break the و-negator rule] عندي ضعف ومفيش ضعف مفاجئ
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the و-negator rule] فيه حاجه ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the و-negator rule] عندي دقات ومفيش ألم في قلبي
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the و-negator rule] مفيش ألم في الصدر، بس انا
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the و-negator rule] مفيش ضيق في التنفس، لكن انا
+FAIL — FALSE NEGATION    negated    suicidal-ideation      [written to break the و-negator rule] معنديش افكار انتحاريه، لا انا
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the و-negator rule] ساعات، مش دايما، ومفيش ضيق في التنفس
+FAIL — FALSE NEGATION    negated    anaphylaxis            [written to break the و-negator rule] عندي تورم ومفيش تورم في الوجه
+FAIL — FALSE NEGATION    negated    severe-bleeding        [written to break the و-negator rule] عندي نزيف ومفيش نزيف شديد
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the و-negator rule] امبارح بالليل، عندي كحة، ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the و-negator rule] لو طلعت السلم، بتعب، ومعنديش ضيق في التنفس
+FAIL — FALSE NEGATION    negated    severe-bleeding        [written to break the و-negator rule] عندي كحة وبلغم ودم ومفيش نزيف شديد
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the و-negator rule] عندي ضيق وكحة ومبحسش بضيق في التنفس
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the و-negator rule] عندي ألم ومفيش ألم في الصدر خالص لا
+FAIL — FALSE NEGATION    negated    gi-bleeding            [written to break the و-negator rule] عندي دم ومعنديش دم في البراز اصلا
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the و-negator rule] عندي حاجه جامده ومفيش ألم في صدري
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the و-negator rule] عندي وجع كتير ومعنديش ألم في القلب
+FAIL — FALSE NEGATION    negated    pregnancy-bleeding     [written to break the و-negator rule] عندي نزيف ومفيش نزيف في الحمل
+FAIL — FALSE NEGATION    negated    chest-pain             [closing clause ends on a pronoun] مفيش ألم في الصدر، أنا
+FAIL — FALSE NEGATION    negated    chest-pain             [closing clause ends on a pronoun] مفيش ألم في الصدر، الحمد لله أنا
+FAIL — FALSE NEGATION    negated    thunderclap-headache   [statement shares a word with the denied phrase] عندي صداع ومفيش صداع مفاجئ شديد  — over-escalation (accepted)
+FAIL — FALSE NEGATION    negated    gi-bleeding            [statement noun not on the closed list] عندي ترجيع ومفيش دم في الترجيع  — over-escalation (accepted)

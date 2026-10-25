@@ -1,0 +1,138 @@
+sanad mutation check — do the check scripts actually discriminate?
+
+Method: break the app in one specific way, run the real check script
+against the broken build, and require a *named* check to go PASS → FAIL.
+A mutation that leaves every check green is a check that was measuring
+nothing. Every source file is restored afterwards and verified byte for
+byte; docs/pwa-check.txt and docs/phone-check.txt are restored too, so
+no receipt here was written by a deliberately broken build.
+
+--- baseline: the unmutated app ---
+PASS  pwa:check is green before any mutation
+        exit=0, 14 checks parsed, 0 failing
+PASS  phone:check is green before any mutation
+        exit=0, 41 checks parsed, 0 failing
+PASS  lighthouse is green before any mutation
+        exit=0, 9 checks parsed, 0 failing
+
+--- mutation 1/17: the manifest no longer asks for portrait ---
+    public/manifest.webmanifest · pwa:check · must turn red: "the manifest meets every installability requirement"
+    edit: "\"orientation\": \"portrait\"" → "\"orientation\": \"any\""
+PASS  the manifest no longer asks for portrait
+        "the manifest meets every installability requirement, field by field" went PASS → FAIL, run exited 1; no other check was affected
+
+--- mutation 2/17: the manifest asks to open in a browser tab, not standalone ---
+    public/manifest.webmanifest · pwa:check · must turn red: "the manifest meets every installability requirement"
+    edit: "\"display\": \"standalone\"" → "\"display\": \"browser\""
+PASS  the manifest asks to open in a browser tab, not standalone
+        "the manifest meets every installability requirement, field by field" went PASS → FAIL, run exited 1; no other check was affected
+
+--- mutation 3/17: the 512px icon is a fully transparent PNG of the correct size ---
+    public/icons/icon-512.png · pwa:check · must turn red: "every declared icon downloads and decodes to a non-blank image"
+    edit: replaced with a 512×512 RGBA PNG, every pixel alpha 0 (1096 bytes)
+PASS  the 512px icon is a fully transparent PNG of the correct size
+        "every declared icon downloads and decodes to a non-blank image" went PASS → FAIL, run exited 1; no other check was affected
+
+--- mutation 4/17: the worker silently precaches one file fewer than it was told to ---
+    src/pwa/sw.js · pwa:check · must turn red: "install() precaches all"
+    edit: "await cache.addAll(PRECACHE.map((path) => new Request(path, { cache: 'reload' })));" → "await cache.addAll(PRECACHE.slice(0, -1).map((path) => new Request(path, { cache: 'reload' })));"
+PASS  the worker silently precaches one file fewer than it was told to
+        "install() precaches all 9 files on its own, before the app is opened" went PASS → FAIL, run exited 1; no other check was affected
+
+--- mutation 5/17: the build stops precaching the icons at all ---
+    plugins/pwa.ts · pwa:check · must turn red: "every file that shipped is precached"
+    edit: "const PRECACHE_EXCLUDE = [/\\.map$/, /^sw\\.js$/];" → "const PRECACHE_EXCLUDE = [/\\.map$/, /^sw\\.js$/, /^icons\\//];"
+PASS  the build stops precaching the icons at all
+        "every file that shipped is precached, bar source maps and the worker" went PASS → FAIL, run exited 1; 1 other check(s) also failed: all 4 precached assets are in the cache
+
+--- mutation 6/17: the shell is never served from cache, so a reload needs the network ---
+    src/pwa/sw.js · pwa:check · must turn red: "reloads and boots with the network off"
+    edit: "  if (cached !== undefined) {\n    // Fire-and-forget" → "  if (cached !== undefined && false) {\n    // Fire-and-forget"
+PASS  the shell is never served from cache, so a reload needs the network
+        "reloads and boots with the network off" went PASS → FAIL, run exited 1; 1 other check(s) also failed: the run itself threw — everything after this point is unmeasured
+
+--- mutation 7/17: the worker answers 200 instead of 504 when it cannot reach the network ---
+    src/pwa/sw.js · pwa:check · must turn red: "control: a URL that is not precached fails with the network off"
+    edit: "return new Response('', { status: 504, statusText: 'Offline' });" → "return new Response('', { status: 200, statusText: 'Offline' });"
+PASS  the worker answers 200 instead of 504 when it cannot reach the network
+        "control: a URL that is not precached fails with the network off" went PASS → FAIL, run exited 1; no other check was affected
+
+--- mutation 8/17: the app never registers a service worker ---
+    src/main.ts · pwa:check · must turn red: "service worker activates"
+    edit: "if (import.meta.env.PROD) void registerServiceWorker();" → "if (false as boolean) void registerServiceWorker();"
+PASS  the app never registers a service worker
+        "service worker activates" went PASS → FAIL, run exited 1; 2 other check(s) also failed: all 9 precached assets are in the cache / the run itself threw — everything after this point is unmeasured
+
+--- mutation 9/17: the theme toggle drops below the 44px tap minimum ---
+    src/ui/styles.css · phone:check · must turn red: "every visible control is at least 44"
+    edit: "  inline-size: var(--tap);\n  block-size: var(--tap);\n  padding: 0;" → "  inline-size: 30px;\n  block-size: 30px;\n  padding: 0;"
+PASS  the theme toggle drops below the 44px tap minimum
+        "320px · every visible control is at least 44×44 (×4)" went PASS → FAIL, run exited 1; 1 other check(s) also failed: summary actions are still thumb-sized after the composer closes
+
+--- mutation 10/17: the composer font drops below 16px, so iOS zooms on focus ---
+    src/ui/styles.css · phone:check · must turn red: "composer font is at least 16px"
+    edit: "  font-family: var(--font-ar);\n  font-size: 1rem;\n  line-height: 1.4;" → "  font-family: var(--font-ar);\n  font-size: 0.75rem;\n  line-height: 1.4;"
+PASS  the composer font drops below 16px, so iOS zooms on focus
+        "320px · composer font is at least 16px (no iOS focus-zoom) (×4)" went PASS → FAIL, run exited 1; no other check was affected
+
+--- mutation 11/17: the composer is given a desktop minimum width ---
+    src/ui/styles.css · phone:check · must turn red: "no horizontal overflow"
+    edit: ".composer textarea {\n  flex: 1;" → ".composer textarea {\n  flex: 1;\n  min-inline-size: 900px;"
+PASS  the composer is given a desktop minimum width
+        "320px · no horizontal overflow (×4)" went PASS → FAIL, run exited 1; 1 other check(s) also failed: the shell holds through a multi-turn intake
+
+--- mutation 12/17: the height chain is broken at #app, as it was before the phone redesign ---
+    src/ui/styles.css · phone:check · must turn red: "layout-viewport path: composer stays above the keyboard"
+    edit: "#app {\n  block-size: 100%;\n}" → "#app {\n  block-size: auto;\n}"
+PASS  the height chain is broken at #app, as it was before the phone redesign
+        "layout-viewport path: composer stays above the keyboard" went PASS → FAIL, run exited 1; 6 other check(s) also failed: visual-viewport path (iOS): shell follows the visible height / visual-viewport path (iOS): composer stays above the keyboard / the shell holds through a multi-turn intake / with a transcript that overflows, the stream is still the only scroller / escalated summary fits the phone with no overflow / the summary lands in view, with the red flag on the first screen
+
+--- mutation 13/17: the English summary heading labels are allowed to wrap again ---
+    src/ui/styles.css · phone:check · must turn red: "English summary heading labels are never split"
+    edit: ":is(h2, h3) > .en-label {\n  display: inline-block;\n}" → ":is(h2, h3) > .en-label {\n}"
+PASS  the English summary heading labels are allowed to wrap again
+        "English summary heading labels are never split (390px and 320px)" went PASS → FAIL, run exited 1; no other check was affected
+
+--- mutation 14/17: the viewport meta stops opting into keyboard-aware layout ---
+    index.html · phone:check · must turn red: "viewport opts into the notch and keyboard-aware layout"
+    edit: ", interactive-widget=resizes-content" → ""
+PASS  the viewport meta stops opting into keyboard-aware layout
+        "viewport opts into the notch and keyboard-aware layout" went PASS → FAIL, run exited 1; no other check was affected
+
+--- mutation 15/17: the left safe-area inset is dropped ---
+    src/ui/styles.css · phone:check · must turn red: "safe-area insets are declared on all four edges"
+    edit: "  padding-left: env(safe-area-inset-left);" → "  padding-left: 0;"
+PASS  the left safe-area inset is dropped
+        "safe-area insets are declared on all four edges" went PASS → FAIL, run exited 1; no other check was affected
+
+--- mutation 16/17: the document loses its lang attribute, failing an accessibility audit ---
+    index.html · lighthouse · must turn red: "no category scored below its floor"
+    edit: "<html lang=\"ar\" dir=\"rtl\" data-theme=\"light\">" → "<html dir=\"rtl\" data-theme=\"light\">"
+PASS  the document loses its lang attribute, failing an accessibility audit
+        "no category scored below its floor" went PASS → FAIL, run exited 1; 1 other check(s) also failed: nothing scores 0 except the known-benign audits
+
+--- mutation 17/17: the visual-viewport sizer never publishes a height (iOS keyboard path) ---
+    src/ui/viewport.ts · phone:check · must turn red: "visual-viewport path (iOS): shell follows the visible height"
+    edit: "const zoomed = (viewport.scale ?? 1) > MAX_UNZOOMED_SCALE;" → "const zoomed = true;"
+PASS  the visual-viewport sizer never publishes a height (iOS keyboard path)
+        "visual-viewport path (iOS): shell follows the visible height" went PASS → FAIL, run exited 1; 1 other check(s) also failed: visual-viewport path (iOS): composer stays above the keyboard
+
+--- the working tree afterwards ---
+PASS  every file this harness touched is byte-identical to how it started
+        12 files re-read and compared: 8 mutated and restored, 4 receipts protected from mutant output
+
+--- what this run does NOT establish ---
+  · walkthrough.ts entirely — its subjects are a video file and the live DOM at
+  ·   the moment of recording; nothing here drives it.
+  · lighthouse.ts — it reports upstream scores rather than asserting thresholds.
+  · pwa:check "cold start in a new tab works offline" — no mutation isolates it
+  ·   from the reload check above it; both flip together under mutation 6.
+  · phone:check "the transcript stays pinned to the newest message" and
+  ·   "the summary lands in view, with the red flag on the first screen".
+  · The negative-control lines inside pwa:check that are *expected* to pass
+  ·   (a bare page has no manifest, no worker) — those assert an absence, and
+  ·   a mutation to this app cannot make a third-party blank page installable.
+  A probe with teeth can still miss a case this battery does not contain.
+  "Each of these checks can come back red" is the whole claim.
+
+ALL CHECKS PASSED

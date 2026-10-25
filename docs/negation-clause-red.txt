@@ -1,0 +1,63 @@
+# Commit hashes refer to the development history, which is not published; the red state is reproduced by `npx vitest run src/core/redflags.negation.test.ts`, which holds every case below.
+# Red run: a negator in another clause suppressed the red flag — regression suite against the
+# unfixed engine (commit 2e97fe6). Test names are shown as they read after the describe blocks
+# were renamed; the results are as recorded.
+# command: npx vitest run src/core/redflags.negation.test.ts
+   × a negator outside the phrase clause never suppresses it > escalates: لا، عندي ألم في الصدر
+   × a negator outside the phrase clause never suppresses it > escalates: لا بس عندي ألم في صدري
+   × a negator outside the phrase clause never suppresses it > escalates: لا مفيش سخونية بس عايز أموت
+   × a negator outside the phrase clause never suppresses it > escalates: زي ما قلت، ألم في صدري
+   × a negator outside the phrase clause never suppresses it > escalates: كل ما أمشي بيجيلي ألم في الصدر
+   × a negator outside the phrase clause never suppresses it > escalates: أول ما صحيت لقيت بوقي اتعوج
+   × a negator outside the phrase clause never suppresses it > escalates: بعد ما أكلت حسيت بألم في صدري
+   × a negator outside the phrase clause never suppresses it > escalates: قبل ما أنام حسيت بضيق في التنفس
+   × a negator outside the phrase clause never suppresses it > escalates: الألم لا يزول وعندي ألم في الصدر
+   × a negator outside the phrase clause never suppresses it > escalates: لا، بس عندي ألم في صدري
+   × clause scope through the intake state machine > escalates "لا، بس عندي ألم في صدري" instead of recording a denial
+   × clause scope through the intake state machine > escalates "لا مفيش سخونية بس عايز أموت"
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  12 failed | 10 passed (22)
+
+# The adversarial sweep (src/core/negation-sweep.data.ts) run against the same UNFIXED engine
+# (git worktree of HEAD fb0aad8 with only the sweep data + test copied in)
+# 34 'escalate' failures = 34 false negations; 3 'negate' failures = denials the old engine missed
+   × adversarial negation sweep > escalate [negator + comma]: لا، عندي ضيق في التنفس
+   × adversarial negation sweep > escalate [negator + comma]: لأ، بختنق
+   × adversarial negation sweep > escalate [negator + full stop]: لا. أغمى عليا امبارح
+   × adversarial negation sweep > escalate [negator + comma]: مش عارف، بس رقبتي متيبسة
+   × adversarial negation sweep > escalate [negator + comma]: مفيش حاجة، نزيف شديد بس
+   × adversarial negation sweep > escalate [negator + newline]: لا⏎عندي ألم في الصدر
+   × adversarial negation sweep > escalate [negator + dash]: لا - عندي ألم في الصدر
+   × adversarial negation sweep > escalate [negator + semicolon]: لا؛ عندي تورم في الحلق
+   × adversarial negation sweep > escalate [no but]: لا بس بطني بتوجعني جامد
+   × adversarial negation sweep > escalate [no ... and]: مش سخن وعندي تصلب الرقبة
+   × adversarial negation sweep > escalate [no ... and]: مفيش سخونية و ضيق في التنفس
+   × adversarial negation sweep > escalate [not only]: مش بس ألم في الصدر، كمان عرق
+   × adversarial negation sweep > escalate [no but]: لا بس حامل ونازل دم
+   × adversarial negation sweep > escalate [denied then affirmed]: مفيش ألم في الصدر امبارح بس النهارده ألم في الصدر
+   × adversarial negation sweep > escalate [temporal ما]: ساعة ما وقعت أغمى عليا
+   × adversarial negation sweep > escalate [relative ما]: زي ما بقولك صدري بيوجعني
+   × adversarial negation sweep > escalate [temporal ما]: كل ما أفتكر عايز أموت
+   × adversarial negation sweep > escalate [temporal ما]: من ساعة ما ولدت نزيف مش بيقف
+   × adversarial negation sweep > escalate [emphatic ما]: ما أنا عندي ألم في الصدر
+   × adversarial negation sweep > escalate [bare ما (MSA negation / Egyptian emphatic)]: ما عندي ألم في الصدر
+   × adversarial negation sweep > escalate [double negation]: مش مفيش ألم في الصدر، فيه
+   × adversarial negation sweep > escalate [rhetorical question]: مين قال مفيش ألم في الصدر؟
+   × adversarial negation sweep > escalate [rhetorical question]: مش ده ألم في الصدر؟
+   × adversarial negation sweep > escalate [denial as a question]: مفيش ألم في الصدر؟
+   × adversarial negation sweep > escalate [no + negative-form phrase]: لا مش قادر أتنفس
+   × adversarial negation sweep > escalate [no + negative-form phrase]: لا لا مش قادرة أتكلم
+   × adversarial negation sweep > escalate [nothing except]: مفيش حاجة غير ألم في الصدر
+   × adversarial negation sweep > escalate [nothing except]: ما عنديش غير ضيق في التنفس
+   × adversarial negation sweep > escalate [reported speech then affirmed]: الدكتور قال مفيش ألم في الصدر بس أنا عندي ألم في الصدر
+   × adversarial negation sweep > escalate [negator on another verb]: مش فاكر ألم في الصدر بدأ امتى
+   × adversarial negation sweep > escalate [negator in earlier clause]: الألم مش بيروح وعندي نزيف شديد
+   × adversarial negation sweep > escalate [ولا without prior negator]: ولا حاجة بتريحني وصدري بيوجعني
+   × adversarial negation sweep > escalate [ولا meaning "or"]: عندي سخونية ولا ألم في الصدر؟
+   × adversarial negation sweep > escalate [MSA لا + verb]: لا أشعر بألم في الصدر
+   × adversarial negation sweep > negate [MSA لم]: لم أشعر بألم في الصدر
+   × adversarial negation sweep > negate [suffix-ش verb negator]: مبحسش بخفقان شديد
+   × adversarial negation sweep > negate [suffix-ش verb negator]: ماحسيتش بضعف مفاجئ
+⎯⎯⎯⎯⎯⎯ Failed Tests 37 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  37 failed | 23 passed (60)

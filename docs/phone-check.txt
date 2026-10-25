@@ -1,0 +1,103 @@
+--- build ---
+built this run — build fingerprint 43d328f70f280a70
+
+sanad phone-layout check — http://localhost:5195 (built app, Chromium 151.0.7922.34)
+targets ≥ 44px · input font ≥ 16px · widths 320, 360, 390, 430
+
+--- 320×844 ---
+PASS  320px · no horizontal overflow
+        scrollWidth=320 against the 320px viewport this context asked for (window.innerWidth reports 320)
+PASS  320px · the document itself does not scroll
+        document scrollHeight=844, .app height=844, viewport=844 — measured at full height, where the content fits either way; the keyboard cases below are where a broken height chain actually shows
+PASS  320px · nothing scrolls except the transcript
+        no region overflows at this width yet — see the multi-turn check below for the loaded case
+PASS  320px · every visible control is at least 44×44
+        a.skip-link 168.3×44; button.theme-toggle 44×44; button.disclaimer-toggle 256.8×44; textarea.composer-input 200.8×44; button.btn 79.2×48.4
+PASS  320px · composer font is at least 16px (no iOS focus-zoom)
+        textarea.composer-input 16px
+PASS  320px · composer is fully on screen
+        top=780 bottom=844 viewport=844
+
+--- 360×844 ---
+PASS  360px · no horizontal overflow
+        scrollWidth=360 against the 360px viewport this context asked for (window.innerWidth reports 360)
+PASS  360px · the document itself does not scroll
+        document scrollHeight=844, .app height=844, viewport=844 — measured at full height, where the content fits either way; the keyboard cases below are where a broken height chain actually shows
+PASS  360px · nothing scrolls except the transcript
+        no region overflows at this width yet — see the multi-turn check below for the loaded case
+PASS  360px · every visible control is at least 44×44
+        a.skip-link 168.3×44; button.theme-toggle 44×44; button.disclaimer-toggle 296.8×44; textarea.composer-input 240.8×44; button.btn 79.2×48.4
+PASS  360px · composer font is at least 16px (no iOS focus-zoom)
+        textarea.composer-input 16px
+PASS  360px · composer is fully on screen
+        top=780 bottom=844 viewport=844
+
+--- 390×844 ---
+PASS  390px · no horizontal overflow
+        scrollWidth=390 against the 390px viewport this context asked for (window.innerWidth reports 390)
+PASS  390px · the document itself does not scroll
+        document scrollHeight=844, .app height=844, viewport=844 — measured at full height, where the content fits either way; the keyboard cases below are where a broken height chain actually shows
+PASS  390px · nothing scrolls except the transcript
+        no region overflows at this width yet — see the multi-turn check below for the loaded case
+PASS  390px · every visible control is at least 44×44
+        a.skip-link 168.3×44; button.theme-toggle 44×44; button.disclaimer-toggle 326.8×44; textarea.composer-input 270.8×44; button.btn 79.2×48.4
+PASS  390px · composer font is at least 16px (no iOS focus-zoom)
+        textarea.composer-input 16px
+PASS  390px · composer is fully on screen
+        top=780 bottom=844 viewport=844
+
+--- 430×844 ---
+PASS  430px · no horizontal overflow
+        scrollWidth=430 against the 430px viewport this context asked for (window.innerWidth reports 430)
+PASS  430px · the document itself does not scroll
+        document scrollHeight=844, .app height=844, viewport=844 — measured at full height, where the content fits either way; the keyboard cases below are where a broken height chain actually shows
+PASS  430px · nothing scrolls except the transcript
+        no region overflows at this width yet — see the multi-turn check below for the loaded case
+PASS  430px · every visible control is at least 44×44
+        a.skip-link 168.3×44; button.theme-toggle 44×44; button.disclaimer-toggle 366.8×44; textarea.composer-input 310.8×44; button.btn 79.2×48.4
+PASS  430px · composer font is at least 16px (no iOS focus-zoom)
+        textarea.composer-input 16px
+PASS  430px · composer is fully on screen
+        top=780 bottom=844 viewport=844
+
+--- on-screen keyboard, 390px wide ---
+PASS  layout-viewport path: composer stays above the keyboard
+        composer bottom=420 .app height=420 visible viewport=420
+PASS  layout-viewport path: the transcript keeps a usable height
+        stream height=131px of a 420px viewport
+PASS  layout-viewport path: the newest message is still in view after the resize
+        0px from the bottom of the stream after the viewport halved
+PASS  visual-viewport path (iOS): shell follows the visible height
+        --app-block-size=420px .app height=420 (layout viewport still 844px, as on iOS)
+PASS  visual-viewport path (iOS): composer stays above the keyboard
+        composer bottom=420 of a 420px visible area
+PASS  visual-viewport path: pinch-zoom releases the override
+        zoomed in → back to 100dvh
+
+--- a real intake at 390×844, geometry re-checked every turn ---
+PASS  the shell holds through a multi-turn intake
+        worst document overflow across 3 turns = 0px (measured against the 390px viewport asked for, not window.innerWidth); layout viewport stayed 390px every turn = true; composer on screen every turn = true
+PASS  with a transcript that overflows, the stream is still the only scroller
+        div.stream
+PASS  the transcript stays pinned to the newest message
+        0px from the bottom of the stream after the last answer
+PASS  escalated summary fits the phone with no overflow
+        scrollWidth=390/390, document scrollHeight=844/844
+PASS  summary actions are still thumb-sized after the composer closes
+        a.skip-link 168.3×44; button.theme-toggle 44×44; button.disclaimer-toggle 326.8×44; button.btn btn-secondary 164.1×48.4; button.btn btn-secondary 117.1×48.4
+PASS  English summary heading labels are never split (390px and 320px)
+        lines per label · 390px: Symptom intake summary=1, Red flags=1 · 320px: Symptom intake summary=1, Red flags=1
+PASS  no English summary label spills out of its own box (390px and 320px)
+        every label inside its heading or list item at both widths
+PASS  the summary lands in view, with the red flag on the first screen
+        heading top=232 of 844px; red-flag block fully visible = true
+
+--- declarations (not observable headlessly — reported, not claimed as tested) ---
+PASS  viewport opts into the notch and keyboard-aware layout
+        width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content
+PASS  viewport does not block pinch-zoom
+        no maximum-scale / user-scalable=no in: width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content
+PASS  safe-area insets are declared on all four edges
+        env(safe-area-inset-…) referenced for: bottom, left, right, top across 1 stylesheet(s)
+
+ALL CHECKS PASSED

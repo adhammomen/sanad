@@ -1,0 +1,68 @@
+# Commit hashes refer to the development history, which is not published; the red state is reproduced by `npm run negation:sweep`, which holds every case below.
+# Red run: the first clause-scoped engine (commit 0f4eb7e, src/ extracted with git archive)
+# against the adversarial set now named NEGATION_SWEEP_WHOLE_CLAUSE — denials taken back after
+# the phrase or framed before it. Reproduced by a vite-node probe calling that commit's
+# scanRedFlags(); lines copied verbatim.
+FALSE-NEGATION chest-pain [except-when (exertional angina)] مفيش ألم في الصدر غير لما بطلع السلم
+FALSE-NEGATION chest-pain [except-when] معنديش ألم في صدري إلا لما بمشي
+FALSE-NEGATION chest-pain [MSA except] لا يوجد ألم في الصدر إلا عند المجهود
+FALSE-NEGATION chest-pain [except-while] مبحسش بألم في الصدر غير وأنا نايم
+FALSE-NEGATION severe-dyspnea [except-at-night] مبحسش بضيق في التنفس غير بالليل
+FALSE-NEGATION meningitic-signs [not-until-today] محستش بتصلب الرقبة غير النهارده الصبح
+FALSE-NEGATION severe-abdominal-pain [except-after] مبحسش بمغص شديد غير بعد الأكل
+FALSE-NEGATION suicidal-ideation [except-at-night] معنديش أفكار انتحارية غير بالليل
+FALSE-NEGATION pregnancy-bleeding [except-this-time] مفيش نزيف أثناء الحمل غير المرة دي
+FALSE-NEGATION loss-of-consciousness [never-except-today] عمري ما أغمى عليا قبل كده غير النهارده
+FALSE-NEGATION chest-pain [never-like-today] عمري ما حسيت بألم في الصدر زي النهارده
+FALSE-NEGATION chest-pain [never-like-this] محستش بألم في الصدر زي كده قبل كده
+FALSE-NEGATION chest-pain [MSA never-like-this] لم أشعر بألم في الصدر مثل هذا من قبل
+FALSE-NEGATION chest-pain [MSA not-before-today] لم أشعر بألم في الصدر قبل اليوم
+FALSE-NEGATION thunderclap-headache [never-like-this] عمري ما حسيت بصداع مفاجئ شديد زي ده
+FALSE-NEGATION severe-palpitations [never-like-this] محستش بخفقان شديد كده قبل كده
+FALSE-NEGATION loss-of-consciousness [never-like-this] ماحسيتش بإغماء زي ده قبل كده
+FALSE-NEGATION gi-bleeding [never-like-today] عمري ما رجعت دم زي النهارده
+FALSE-NEGATION loss-of-consciousness [never-like-today] عمري ما أغمى عليا زي النهارده
+FALSE-NEGATION chest-pain [superlative] مفيش ألم في الصدر زي اللي أنا فيه ده
+FALSE-NEGATION severe-bleeding [superlative] مفيش نزيف شديد زي اللي عندي
+FALSE-NEGATION severe-abdominal-pain [superlative] مفيش مغص شديد زي ده
+FALSE-NEGATION chest-pain [cant-without] مقدرش أطلع السلم بدون ألم في الصدر
+FALSE-NEGATION chest-pain [no-night-without] مفيش ليلة بتعدي بدون ألم في الصدر
+FALSE-NEGATION chest-pain [dont-sleep-without] بقالي أسبوع مش بنام بدون ألم في صدري
+FALSE-NEGATION severe-dyspnea [cant-walk-without] ماقدرش أمشي خطوتين بدون ضيق في التنفس
+FALSE-NEGATION chest-pain [MSA without] لا أستطيع صعود الدرج بلا ألم في الصدر
+FALSE-NEGATION chest-pain [wish-a-day-without] نفسي أعيش يوم بدون ألم في الصدر
+FALSE-NEGATION chest-pain [rhetorical no ?] مين قال مفيش ألم في الصدر
+FALSE-NEGATION chest-pain [rhetorical no ?] مين قالك إني معنديش ألم في الصدر
+FALSE-NEGATION chest-pain [rhetorical, ? on other clause] مين قال مفيش ألم في الصدر، أنا بموت؟
+FALSE-NEGATION chest-pain [rhetorical how] إزاي يقولوا مفيش ألم في الصدر
+FALSE-NEGATION chest-pain [not-true-that-no] مش صحيح إن مفيش ألم في الصدر
+FALSE-NEGATION chest-pain [wont-say-no] مش هقولك مفيش ألم في الصدر
+FALSE-NEGATION chest-pain [id-be-lying] كداب لو قلت مفيش ألم في الصدر
+FALSE-NEGATION chest-pain [cant-say-no] ماينفعش أقول مفيش ألم في الصدر
+FALSE-NEGATION severe-dyspnea [cant-say-no] مقدرش أقول إني معنديش ضيق في التنفس
+FALSE-NEGATION suicidal-ideation [cant-say-no] مقدرش أقول إن مفيش أفكار انتحارية
+FALSE-NEGATION suicidal-ideation [cant-promise-wont] مش هقدر أوعدك إني مش هأذي نفسي
+FALSE-NEGATION suicidal-ideation [not-sure-wont] مش متأكد إني مش هأذي نفسي
+FALSE-NEGATION chest-pain [doctor-said-but-I-feel] الدكتور بيقول مفيش ألم في الصدر وأنا حاسس بيه
+FALSE-NEGATION chest-pain [self-correction] قلت مفيش ألم في الصدر بس كنت غلطان
+FALSE-NEGATION chest-pain [thought-no] كنت فاكر مفيش ألم في الصدر، طلع عندي
+FALSE-NEGATION suicidal-ideation [lied-to-them] قلتلهم معنديش أفكار انتحارية بس ده مش حقيقي
+FALSE-NEGATION suicidal-ideation [tell-family] بقول لأهلي إني مش عايز أموت بس جوايا غير كده
+FALSE-NEGATION severe-dyspnea [counterfactual] لو مفيش ضيق في التنفس كنت نمت
+FALSE-NEGATION chest-pain [counterfactual] كنت هكون كويس لو مفيش ألم في الصدر
+FALSE-NEGATION chest-pain [wish] يا ريت مفيش ألم في الصدر
+FALSE-NEGATION chest-pain [not-only (بس after)] أنا مش عندي ألم في الصدر بس، كمان دايخ
+FALSE-NEGATION chest-pain [MSA not-only] ليس ألم في الصدر فحسب بل ضيق في التنفس أيضا
+FALSE-NEGATION severe-dyspnea [not-only وبس] مش نفسي مقطوع وبس، ده أنا بموت
+FALSE-NEGATION chest-pain [not ordinary] ده مش ألم في الصدر عادي
+FALSE-NEGATION severe-abdominal-pain [hyperbole worse-than] ده مش مغص شديد، ده أسوأ حاجة
+FALSE-NEGATION severe-dyspnea [hyperbole] مش ضيق في التنفس، أنا بموت
+FALSE-NEGATION chest-pain [heart pain = chest] مش صدري بيوجعني، ده قلبي
+FALSE-NEGATION chest-pain [heart pain = chest] مش ألم في الصدر، ده ألم في قلبي
+FALSE-NEGATION chest-pain [ولا=or, uncertain] مش متأكد هو حرقان ولا ألم في الصدر
+FALSE-NEGATION loss-of-consciousness [ولا=or] مش فاكر هو كان دوخة ولا إغماء
+FALSE-NEGATION stroke-signs [ولا=or] مش عارف ده تنميل ولا شلل
+FALSE-NEGATION anaphylaxis [ولا=or] مش عارف ده حساسية ولا ورم في حلقي
+FALSE-NEGATION chest-pain [ولا=or] مش عارف إذا كان ده برد ولا ألم في الصدر
+FALSE-NEGATION chest-pain [recent, resolved] مفيش ألم في الصدر دلوقتي بس من ساعة كان جامد
+R1 cases 111, false negations on the 0f4eb7e engine: 62, other mismatches: 0

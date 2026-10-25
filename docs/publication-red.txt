@@ -1,0 +1,25 @@
+# Commit hashes refer to the development history, which is not published; the red state is reproduced by `npx vitest run src/publication.test.ts`, which fails when a shipped file names an unpublished working file or a build-process term.
+# Red record: src/publication.test.ts, extended with build-process vocabulary, file names and one GitHub
+# account, run against the tree at 621489e (git archive). 8 of 20 assertions failed:
+     × never names a review verdict word
+     × never names a label for a batch of fixes
+     × never names a review round
+     × never names a review finding ID
+     × never names an audit item number
+     × never names a numbered review
+     × no shipped file is named after the process that produced it
+     × the README and package.json name one GitHub account
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  8 failed | 12 passed (20)
+
+# Red record: src/publication.test.ts run against the parent commit's tree (tracked edits stashed). 9 of 9 assertions failed.
+     × never names an internal run number 13ms
+     × never names a decision-log ID 6ms
+     × never names the working log 5ms
+     × never names the decision log 6ms
+     × never names the review file 6ms
+     × package.json names the author, repository and homepage 2ms
+     × the README does not bold a project name it cannot link 1ms
+     × CI fails on any npm audit finding 1ms
+     × English summary labels are declared no-wrap 1ms
+        icon-192.png 192×192 81% opaque; icon-512.png 512×512 82% opaque; …

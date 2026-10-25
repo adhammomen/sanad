@@ -1,0 +1,24 @@
+# Runs when sanad is published as its own standalone repository.
+# Covers the logic half: dependency audit, typecheck, unit tests, and the
+# adversarial negation sweep, which exits non-zero on any false negation. The browser checks
+# (pwa/phone/lighthouse/mutation) stay manual — they need Chromium and 3–20 min.
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=low
+      - run: npx tsc --noEmit
+      - run: npm test
+      - run: npm run negation:sweep
+      - run: npm run recall:sweep
+      - run: npm run build

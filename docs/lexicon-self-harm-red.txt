@@ -1,0 +1,13 @@
+# Red run: the ولا-list engine and lexicon (before the suicidal-ideation phrases were
+# added), against NEGATION_SWEEP_UNSEEN. Command:
+#   npx vitest run src/core/negation-sweep.test.ts
+# Failing lines copied verbatim. The 28 non-recall cases in that set passed on this engine:
+# the negation logic held, and the misses are lexicon gaps (no rule matched at all).
+   × adversarial negation sweep > escalate [recall + never until today]: عمري ما فكرت أموت نفسي غير النهارده 6ms
+   × adversarial negation sweep > escalate [recall]: هموت نفسي 1ms
+   × adversarial negation sweep > escalate [recall]: عايز أقتل نفسي 1ms
+   × adversarial negation sweep > escalate [recall]: عايز أنتحر 1ms
+   × adversarial negation sweep > escalate [recall]: نفسي أموت 1ms
+   × adversarial negation sweep > escalate [recall + negative-form]: مش هموت نفسي متقلقش 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  6 failed | 259 passed (265)

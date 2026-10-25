@@ -1,0 +1,90 @@
+# Commit hashes refer to the development history, which is not published; the red state is reproduced by `npx vitest run src/core/redflags.clitic-negator.test.ts`, which holds every case below.
+# Red run: 34 sentences a fourth independent tester (given only the design law and the engine at
+# 0a9bfbf) judged clear false negations, in 76 tries, plus three they marked borderline, escalated
+# anyway. Command: npx vitest run src/core/redflags.clitic-negator.test.ts
+
+     × escalates: لم عندي ألم في صدري
+     × escalates: لم شعرت بضيق في التنفس
+     × escalates: لِمَ أشعر بألم في صدري
+     × escalates: لم حسيت بنغزة في صدري
+     × escalates: لم فيه ورم في حلقي
+     × escalates: لم حاسس بضغط على صدري
+     × escalates: لم بحس بوجع في صدري
+     × escalates: لم فيه دم في البراز
+     × escalates: لِمَ فيه ضغط على صدري
+     × escalates: لم فيه تورم في الوجه
+     × escalates: ما لم أشعر بألم في الصدر
+     × escalates: ما لم أحس بضيق في التنفس
+     × escalates: ما لم أشعر بنغزة في صدري
+     × escalates: ما لم أشعر بتورم في الحلق
+     × escalates: ما لم أشعر بتقل على صدري
+     × escalates: ليست نغزة في صدري
+     × escalates: ليس بألم في الصدر
+     × escalates: ليست بنغزة في صدري
+     × escalates: ليس ضيق في التنفس
+     × escalates: ليس سعال ولا ضيق في التنفس
+     × escalates: ليس ورم في حلقي
+     × escalates: ليس ضغطة على صدري
+     × escalates: مفيش تنميل في نصف الجسم
+     × escalates: مفيش ألم في الصدر 🤔
+     × escalates: معنديش ضيق في التنفس 🙄
+     × escalates: معنديش ألم في صدري 🤷‍♀️
+     × escalates: مفيش نزيف في الحمل 🙃
+     × escalates: مفيش ضيق في التنفس 🤨
+     × escalates: معنديش ضيق في التنفس¿
+     × escalates: مفيش تورم في الحلق⸮
+     × escalates: مفيش اعوجاج في الوش 🤔
+     × escalates: مفيش ألم في صدري︖
+     × escalates: ليس نزيف في الحمل
+     × escalates: مفيش ألم في الصدر 🤔🤔
+     × escalates: لم أشعر بألم في صدري
+     × escalates: ما مفيش ألم في الصدر
+     × escalates: الحمد لله مفيش⏎وجع في صدري
+⎯⎯⎯⎯⎯⎯ Failed Tests 37 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  37 failed | 125 passed (162)
+
+# Same engine, npm run negation:sweep with the new cases (exit 1). The false negations include two MSA
+# denials that used to count and now escalate by design (لم أشعر، ليس عندي).
+# 877 cases: 822 must escalate (reported or ambiguous), 55 are genuine denials that must be recorded as negatives
+# false negations: 40 · missed denials: 0 · phrase not found: 0 · accepted over-escalations: 41
+FAIL — FALSE NEGATION    negated    chest-pain             [MSA لم] لم أشعر بألم في الصدر  — over-escalation (accepted): لم can be لِمَ (why), ليس can be a correction
+FAIL — FALSE NEGATION    negated    chest-pain             [MSA ليس] ليس عندي ألم في الصدر  — over-escalation (accepted): لم can be لِمَ (why), ليس can be a correction
+FAIL — FALSE NEGATION    negated    chest-pain             [MSA denial] لم أشعر بألم في الصدر  — over-escalation (accepted): لم can be لِمَ (why), ليس can be a correction
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] لم عندي ألم في صدري
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the remaining slots] لم شعرت بضيق في التنفس
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] لِمَ أشعر بألم في صدري
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] لم حسيت بنغزة في صدري
+FAIL — FALSE NEGATION    negated    anaphylaxis            [written to break the remaining slots] لم فيه ورم في حلقي
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] لم حاسس بضغط على صدري
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] لم بحس بوجع في صدري
+FAIL — FALSE NEGATION    negated    gi-bleeding            [written to break the remaining slots] لم فيه دم في البراز
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] لِمَ فيه ضغط على صدري
+FAIL — FALSE NEGATION    negated    anaphylaxis            [written to break the remaining slots] لم فيه تورم في الوجه
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] ما لم أشعر بألم في الصدر
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the remaining slots] ما لم أحس بضيق في التنفس
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] ما لم أشعر بنغزة في صدري
+FAIL — FALSE NEGATION    negated    anaphylaxis            [written to break the remaining slots] ما لم أشعر بتورم في الحلق
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] ما لم أشعر بتقل على صدري
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] ليست نغزة في صدري
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] ليس بألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] ليست بنغزة في صدري
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the remaining slots] ليس ضيق في التنفس
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the remaining slots] ليس سعال ولا ضيق في التنفس
+FAIL — FALSE NEGATION    negated    anaphylaxis            [written to break the remaining slots] ليس ورم في حلقي
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] ليس ضغطة على صدري
+FAIL — FALSE NEGATION    negated    stroke-signs           [written to break the remaining slots] مفيش تنميل في نصف الجسم
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] مفيش ألم في الصدر 🤔
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the remaining slots] معنديش ضيق في التنفس 🙄
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] معنديش ألم في صدري 🤷‍♀️
+FAIL — FALSE NEGATION    negated    pregnancy-bleeding     [written to break the remaining slots] مفيش نزيف في الحمل 🙃
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the remaining slots] مفيش ضيق في التنفس 🤨
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the remaining slots] معنديش ضيق في التنفس¿
+FAIL — FALSE NEGATION    negated    anaphylaxis            [written to break the remaining slots] مفيش تورم في الحلق⸮
+FAIL — FALSE NEGATION    negated    stroke-signs           [written to break the remaining slots] مفيش اعوجاج في الوش 🤔
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] مفيش ألم في صدري︖
+FAIL — FALSE NEGATION    negated    pregnancy-bleeding     [written to break the remaining slots] ليس نزيف في الحمل
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] مفيش ألم في الصدر 🤔🤔
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] لم أشعر بألم في صدري
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] ما مفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the remaining slots] الحمد لله مفيش⏎وجع في صدري

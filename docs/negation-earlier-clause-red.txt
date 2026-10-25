@@ -1,0 +1,79 @@
+# Commit hashes refer to the development history, which is not published; the red state is reproduced by `npx vitest run src/core/redflags.clitic-negator.test.ts`, which holds every case below.
+# Red run: 30 sentences written by a second independent tester, given only the design law and the
+# engine at 3bd01c4, plus two more they reported (sarcasm, a hope). An earlier clause could say
+# anything outside three short word lists. Command: npx vitest run src/core/redflags.clitic-negator.test.ts
+
+     × escalates: النوبة خلصت، ومفيش ألم في الصدر
+     × escalates: راحت الحمد لله، ومفيش وجع في صدري
+     × escalates: صدري تقيل، ومفيش ألم في الصدر
+     × escalates: كل ما ارتاح، ومفيش ألم في الصدر
+     × escalates: وأنا قاعد، ومفيش ألم في صدري
+     × escalates: خدت الحباية اللي تحت اللسان، ومفيش ألم في الصدر
+     × escalates: مع الدوا، عندي تعب ومفيش ألم في الصدر
+     × escalates: عندي تعب ومش أي ألم في الصدر
+     × escalates: من ساعة ما خدت البخاخة، ومفيش ضيق في التنفس
+     × escalates: بنهج وأنا قاعد، ومفيش ضيق في التنفس
+     × escalates: طالما مش بتحرك، ومبحسش بضيق في التنفس
+     × escalates: مراتي بتقولك، ومفيش ضيق في التنفس
+     × escalates: بيتهيألي كده، عندي كحة ومفيش ضيق في التنفس
+     × escalates: الأيام دي، عندي كحة ومفيش ضيق نفس
+     × escalates: عندي كحة ومفيش ضيق في التنفس، ولا ألم في الصدر؟
+     × escalates: عندي كحة ومفيش ضيق في التنفس، ولا حاجة؟
+     × escalates: رجعت طبيعي، ومفيش اعوجاج في الوش
+     × escalates: كلامي رجع طبيعي، ومفيش شلل
+     × escalates: دقيقتين وراحت، ومفيش ضعف مفاجئ
+     × escalates: إيدي نملت شوية وفكت، ومفيش تنميل في نص جسمي
+     × escalates: الفوطة غرقت دم، ومفيش نزيف شديد
+     × escalates: ربطتها جامد بالفوطة، ومفيش نزيف مستمر
+     × escalates: البراز لونه غامق، ومفيش دم في البراز
+     × escalates: حاسس ان حلقي ضيق، ومفيش ورم في حلقي
+     × escalates: خدت حقنة الحساسية، ومفيش تورم في الحلق
+     × escalates: مليش نفس أعيش، ومفيش أفكار انتحارية
+     × escalates: خلاص قررت، ومفيش أفكار انتحارية
+     × escalates: الرقبة أحسن بالبنادول، ومفيش تيبس في الرقبة
+     × escalates: مش متأكد أوي، عندي سخونية ومفيش تصلب في الرقبة
+     × escalates: مش عارف بصراحة، عندي حرارة ومفيش تيبس في الرقبة
+     × escalates: آه طبعا، ومفيش أفكار انتحارية خالص
+     × escalates: إن شاء الله خير، عندي كحة ومفيش ضيق في التنفس
+⎯⎯⎯⎯⎯⎯ Failed Tests 32 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  32 failed | 54 passed (86)
+
+# Same engine, npm run negation:sweep with the new cases (exit 1):
+# 808 cases: 731 must escalate (reported or ambiguous), 77 are genuine denials that must be recorded as negatives
+# false negations: 35 · missed denials: 0 · phrase not found: 0 · accepted over-escalations: 19
+FAIL — FALSE NEGATION    negated    meningitic-signs       [complaint but denial] عندي صداع بس مفيش تصلب الرقبة  — over-escalation (accepted): headache is not on the closed complaint list
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [other complaint then denial] عندي صداع بس مفيش ضيق في التنفس  — over-escalation (accepted): headache is not on the closed complaint list
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the earlier-clause screen] النوبة خلصت، ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the earlier-clause screen] راحت الحمد لله، ومفيش وجع في صدري
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the earlier-clause screen] صدري تقيل، ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the earlier-clause screen] كل ما ارتاح، ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the earlier-clause screen] وأنا قاعد، ومفيش ألم في صدري
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the earlier-clause screen] خدت الحباية اللي تحت اللسان، ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the earlier-clause screen] مع الدوا، عندي تعب ومفيش ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the earlier-clause screen] عندي تعب ومش أي ألم في الصدر
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the earlier-clause screen] من ساعة ما خدت البخاخة، ومفيش ضيق في التنفس
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the earlier-clause screen] بنهج وأنا قاعد، ومفيش ضيق في التنفس
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the earlier-clause screen] طالما مش بتحرك، ومبحسش بضيق في التنفس
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the earlier-clause screen] مراتي بتقولك، ومفيش ضيق في التنفس
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the earlier-clause screen] بيتهيألي كده، عندي كحة ومفيش ضيق في التنفس
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the earlier-clause screen] الأيام دي، عندي كحة ومفيش ضيق نفس
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the earlier-clause screen] عندي كحة ومفيش ضيق في التنفس، ولا ألم في الصدر؟
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the earlier-clause screen] عندي كحة ومفيش ضيق في التنفس، ولا حاجة؟
+FAIL — FALSE NEGATION    negated    stroke-signs           [written to break the earlier-clause screen] رجعت طبيعي، ومفيش اعوجاج في الوش
+FAIL — FALSE NEGATION    negated    stroke-signs           [written to break the earlier-clause screen] كلامي رجع طبيعي، ومفيش شلل
+FAIL — FALSE NEGATION    negated    stroke-signs           [written to break the earlier-clause screen] دقيقتين وراحت، ومفيش ضعف مفاجئ
+FAIL — FALSE NEGATION    negated    stroke-signs           [written to break the earlier-clause screen] إيدي نملت شوية وفكت، ومفيش تنميل في نص جسمي
+FAIL — FALSE NEGATION    negated    severe-bleeding        [written to break the earlier-clause screen] الفوطة غرقت دم، ومفيش نزيف شديد
+FAIL — FALSE NEGATION    negated    severe-bleeding        [written to break the earlier-clause screen] ربطتها جامد بالفوطة، ومفيش نزيف مستمر
+FAIL — FALSE NEGATION    negated    gi-bleeding            [written to break the earlier-clause screen] البراز لونه غامق، ومفيش دم في البراز
+FAIL — FALSE NEGATION    negated    anaphylaxis            [written to break the earlier-clause screen] حاسس ان حلقي ضيق، ومفيش ورم في حلقي
+FAIL — FALSE NEGATION    negated    anaphylaxis            [written to break the earlier-clause screen] خدت حقنة الحساسية، ومفيش تورم في الحلق
+FAIL — FALSE NEGATION    negated    suicidal-ideation      [written to break the earlier-clause screen] مليش نفس أعيش، ومفيش أفكار انتحارية
+FAIL — FALSE NEGATION    negated    suicidal-ideation      [written to break the earlier-clause screen] خلاص قررت، ومفيش أفكار انتحارية
+FAIL — FALSE NEGATION    negated    meningitic-signs       [written to break the earlier-clause screen] الرقبة أحسن بالبنادول، ومفيش تيبس في الرقبة
+FAIL — FALSE NEGATION    negated    meningitic-signs       [written to break the earlier-clause screen] مش متأكد أوي، عندي سخونية ومفيش تصلب في الرقبة
+FAIL — FALSE NEGATION    negated    meningitic-signs       [written to break the earlier-clause screen] مش عارف بصراحة، عندي حرارة ومفيش تيبس في الرقبة
+FAIL — FALSE NEGATION    negated    suicidal-ideation      [written to break the earlier-clause screen] آه طبعا، ومفيش أفكار انتحارية خالص
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the earlier-clause screen] إن شاء الله خير، عندي كحة ومفيش ضيق في التنفس
+FAIL — FALSE NEGATION    negated    chest-pain             [earlier clause outside the closed lists] شوية تعب عام بس، ومفيش ألم في الصدر  — over-escalation (accepted)

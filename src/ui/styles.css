@@ -1,0 +1,638 @@
+/*
+ * Sanad UI styles.
+ *
+ * RTL-first: every box uses CSS logical properties (inline-start/end,
+ * margin-inline, etc.) rather than left/right, so the layout is correct
+ * under dir="rtl" without a mirrored stylesheet.
+ *
+ * Phone-first: the shell is a fixed-height column — header, disclaimer, one
+ * scrolling stream, docked composer — not a document that scrolls as a
+ * whole. On a scrolling document the sticky composer had nowhere to stick
+ * and left the visible area as soon as the keyboard opened. Everything that
+ * follows assumes a thumb: 44px minimum targets, 16px inputs (below that iOS
+ * zooms the page on focus), and no hover-only affordances.
+ *
+ * Both themes are defined as the same token set under [data-theme]; the
+ * theme controller sets that attribute on <html>. Colours were picked to
+ * clear WCAG AA (4.5:1) for body text against their own surface in both
+ * themes, and the escalation banner does not rely on colour alone — it
+ * carries an icon and the word "تنبيه".
+ */
+
+:root {
+  --font-ar: 'Noto Sans Arabic', 'Segoe UI', Tahoma, 'Arial', sans-serif;
+  --font-mono: 'DejaVu Sans Mono', 'Courier New', monospace;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --measure: 42rem;
+  /* The WCAG 2.2 target-size minimum, and the reason several controls here
+     are larger than their content needs. */
+  --tap: 44px;
+}
+
+[data-theme='light'] {
+  --bg: #f4f5f3;
+  --surface: #ffffff;
+  --surface-alt: #eceee9;
+  --text: #191c1a;
+  --muted: #565d59;
+  --border: #d5d9d3;
+  --accent: #0f6152;
+  --accent-text: #ffffff;
+  --accent-soft: #e2efeb;
+  --danger: #a02214;
+  --danger-bg: #fdecea;
+  --danger-border: #c74133;
+  --focus: #0b5bd3;
+}
+
+[data-theme='dark'] {
+  --bg: #121512;
+  --surface: #1b201d;
+  --surface-alt: #232925;
+  --text: #e9ece9;
+  --muted: #a7b0aa;
+  --border: #2f3733;
+  --accent: #6fd6bd;
+  --accent-text: #0d1512;
+  --accent-soft: #1f2f2a;
+  --danger: #ffb4a8;
+  --danger-bg: #3a1a15;
+  --danger-border: #e1705f;
+  --focus: #8ab4ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * The height chain has to be unbroken from <html> down to .app, because
+ * `block-size: 100%` silently degrades to `auto` the moment one link has an
+ * indefinite height. That is not a hypothetical: #app was missing from this
+ * chain, and the "fixed-height" shell was quietly 897px tall inside a 420px
+ * viewport — the exact failure the layout was written to prevent.
+ */
+html {
+  block-size: 100%;
+  overscroll-behavior: none;
+}
+
+#app {
+  block-size: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ar);
+  font-size: 1rem;
+  line-height: 1.7;
+  /* Three measures, worst-to-best, each overriding the last where supported:
+     vh (ignores the URL bar), dvh (tracks it), and --app-block-size, which
+     src/ui/viewport.ts sets from window.visualViewport — the only one of the
+     three that shrinks when the on-screen keyboard opens on iOS. */
+  block-size: 100vh;
+  block-size: 100dvh;
+  block-size: var(--app-block-size, 100dvh);
+  /* The app owns the screen; the stream inside it is what scrolls. This is
+     also what stops the whole page rubber-banding under a drag. */
+  overflow: hidden;
+  /* Safe-area insets are physical, not writing-mode-relative: the notch is
+     on the left of a landscape phone whichever way the text runs. They live
+     on <body> so the rest of the sheet can stay logical. `viewport-fit=cover`
+     in index.html is what makes them non-zero. */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -100vh;
+  inset-inline-start: 0.5rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  background: var(--accent);
+  color: var(--accent-text);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  inset-block-start: 0.5rem;
+}
+
+/* ---------- app shell ---------- */
+
+/*
+ * Four rows: header, disclaimer, stream (the only flexible one), composer.
+ * `min-block-size: 0` on the stream is what actually makes it scroll — a
+ * flex item's default `min-height: auto` refuses to shrink below its
+ * content, which silently pushes the composer off the bottom instead.
+ */
+.app {
+  block-size: 100%;
+  max-inline-size: var(--measure);
+  margin-inline: auto;
+  /* Block-start clears a status bar / notch when launched standalone. */
+  padding-block-start: max(0.5rem, env(safe-area-inset-top));
+  padding-inline: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.app-main {
+  flex: 1;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.stream {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  /* Don't hand a scroll that ran out of room to the page behind it. */
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  /* Room for the composer's shadow and the last bubble's descenders. */
+  padding-block-end: 0.5rem;
+}
+
+/*
+ * A short conversation sits at the *bottom* of the stream, growing upward out
+ * of the composer, the way every chat app on a phone behaves — top-aligning
+ * it left a dead band of empty screen between the first question and the
+ * input. `margin-block-start: auto` on the inner block rather than
+ * `justify-content: flex-end` on the scroller: an auto margin collapses to 0
+ * once the content overflows, whereas flex-end famously makes the overflowing
+ * top of a scroll container unreachable.
+ */
+.stream-inner {
+  margin-block-start: auto;
+}
+
+/* ---------- header ---------- */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex: none;
+}
+
+.brand h1 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.brand p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.theme-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  /* Square and at the tap minimum: the label this used to print now lives in
+     aria-label/title, so the control costs 44px instead of 151px of a
+     320px-wide header. */
+  inline-size: var(--tap);
+  block-size: var(--tap);
+  padding: 0;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-alt);
+}
+
+/* ---------- disclaimer ---------- */
+
+.disclaimer {
+  flex: none;
+  border: 2px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+  padding: 0.15rem 0.85rem 0.6rem;
+}
+
+/*
+ * The whole headline row is the control, so the tap target is the full width
+ * of the banner rather than a chevron a thumb has to hunt for. The headline
+ * itself stays visible in both states — only the elaboration collapses.
+ */
+.disclaimer-toggle {
+  inline-size: 100%;
+  min-block-size: var(--tap);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.disclaimer-toggle strong {
+  font-size: 0.95rem;
+}
+
+/* Physical borders, not logical ones: a chevron is a shape, not text. Under
+   dir="rtl" the logical version pointed left instead of down. */
+.chevron {
+  flex: none;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transform-origin: center;
+  margin-block-end: 0.3rem;
+  opacity: 0.75;
+}
+
+.disclaimer-toggle[aria-expanded='true'] .chevron {
+  transform: rotate(225deg);
+  margin-block: 0.3rem 0;
+}
+
+.disclaimer p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.disclaimer .en {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-block-start: 0.3rem;
+  direction: ltr;
+  text-align: start;
+}
+
+.disclaimer-more[hidden] {
+  display: none;
+}
+
+.disclaimer-more {
+  margin-block-start: 0.5rem;
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid var(--accent);
+}
+
+/* ---------- transcript ---------- */
+
+.transcript {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.msg {
+  max-inline-size: 88%;
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.msg-assistant {
+  align-self: flex-start;
+  border-start-start-radius: 4px;
+}
+
+.msg-patient {
+  align-self: flex-end;
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  border-start-end-radius: 4px;
+}
+
+.msg-disclaimer {
+  background: var(--surface-alt);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.msg-escalation {
+  align-self: stretch;
+  max-inline-size: 100%;
+  background: var(--danger-bg);
+  border: 2px solid var(--danger-border);
+  color: var(--text);
+}
+
+.msg-escalation .escalation-head {
+  display: block;
+  font-weight: 700;
+  color: var(--danger);
+  margin-block-end: 0.35rem;
+}
+
+.msg-role {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-block-end: 0.2rem;
+}
+
+.msg-patient .msg-role {
+  color: var(--muted);
+}
+
+/* ---------- composer ---------- */
+
+/* A class selector beats the UA's [hidden] rule, so state it explicitly —
+   without this the composer stays on screen after an escalation. */
+.composer[hidden] {
+  display: none;
+}
+
+/*
+ * Docked, not sticky. `position: sticky` only works while the containing
+ * block still has room to scroll past — the composer was the last thing in
+ * the document, so it had none, and it simply left the screen when the
+ * keyboard shortened the viewport. As a fixed row of a fixed-height shell it
+ * cannot.
+ */
+.composer {
+  flex: none;
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-end;
+  background: var(--bg);
+  /* The composer is the lowest thing on screen, so it owns the bottom inset:
+     without this the send button sits under an iPhone's home indicator. */
+  padding-block: 0.5rem calc(0.4rem + env(safe-area-inset-bottom));
+  /* Separates the docked row from content scrolling underneath it. */
+  border-block-start: 1px solid var(--border);
+}
+
+.composer label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.composer textarea {
+  flex: 1;
+  /* Must stay at 16px: iOS Safari zooms the whole page when a field smaller
+     than that takes focus, and the zoom is not undone on blur. */
+  font: inherit;
+  font-family: var(--font-ar);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+  /* The JS autosizer grows it with the text; a drag grip is a mouse idiom. */
+  resize: none;
+  overflow-y: auto;
+  min-block-size: var(--tap);
+  max-block-size: 132px;
+}
+
+.composer textarea::placeholder {
+  color: var(--muted);
+}
+
+.btn {
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  padding: 0.6rem 1.1rem;
+  min-block-size: var(--tap);
+  min-inline-size: var(--tap);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.btn[disabled] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover:not([disabled]) {
+  background: var(--surface-alt);
+}
+
+/* ---------- status line ---------- */
+
+/* Height is reserved rather than collapsed: the status appears and clears on
+   every turn, and a row that grows under a docked composer would shove the
+   send button out from under the patient's thumb mid-tap. */
+.status {
+  flex: none;
+  margin: 0;
+  min-block-size: 1.25rem;
+  font-size: 0.8rem;
+  line-height: 1.25rem;
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- summary ---------- */
+
+.summary {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 0.85rem;
+  margin-block-start: 0.75rem;
+}
+
+.summary[hidden] {
+  display: none;
+}
+
+.summary h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.summary .framing {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0.35rem 0 1rem;
+}
+
+.summary-flags {
+  border: 2px solid var(--danger-border);
+  background: var(--danger-bg);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.85rem;
+  margin-block-end: 1rem;
+}
+
+.summary-flags h3,
+.summary-negatives h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+
+.summary-flags ul,
+.summary-negatives ul {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+
+.summary dl {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.summary dt {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.summary dd {
+  margin: 0.15rem 0 0;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 3px solid var(--border);
+}
+
+.summary dd.not-reached {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.summary .parsed {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.summary-negatives {
+  margin-block-start: 1rem;
+}
+
+.summary-actions {
+  margin-block-start: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* English labels sit inside Arabic sentences; isolate them so the bidi
+   algorithm cannot drag the surrounding separator to the far edge. */
+.en-label {
+  color: var(--muted);
+  font-weight: 400;
+  unicode-bidi: isolate;
+}
+
+/* Keep a heading's label whole, so the heading never ends on a stranded
+   word: it moves to its own line when it does not fit beside the Arabic.
+   Not nowrap — at 320px "Symptom intake summary" is wider than the heading
+   and would be clipped. List labels are longer and wrap normally. */
+:is(h2, h3) > .en-label {
+  display: inline-block;
+}
+
+/* Provenance lives inside the disclosure rather than in a page footer: on a
+   fixed-height shell every permanent row costs the conversation height. */
+.disclaimer .disclaimer-provenance {
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-block-start: 0.35rem;
+}
+
+/* ---------- short viewports ---------- */
+
+/*
+ * Landscape on a phone, or a portrait screen with the keyboard open, leaves
+ * roughly 380px of height. The transcript is the thing worth protecting, so
+ * the surrounding chrome gives up its padding first — without this the
+ * stream can be squeezed to nothing while the header keeps its whitespace.
+ */
+@media (max-height: 520px) {
+  .app {
+    gap: 0.4rem;
+  }
+
+  .brand p {
+    display: none;
+  }
+
+  .disclaimer {
+    padding-block-end: 0.35rem;
+  }
+
+  .disclaimer-urgent,
+  .disclaimer .en {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .msg {
+    animation: msg-in 160ms ease-out;
+  }
+
+  @keyframes msg-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}

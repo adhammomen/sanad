@@ -1,0 +1,13 @@
+# Red records for the heading-label fix: phone:check against two wrong builds of src/ui/styles.css.
+
+## A. parent commit: heading labels free to wrap
+FAIL  English summary heading labels are never split (390px and 320px)
+        lines per label · 390px: Symptom intake summary=2, Red flags=2 · 320px: Symptom intake summary=2, Red flags=1
+PASS  no English summary label spills out of its own box (390px and 320px)
+        every label inside its heading or list item at both widths
+
+## B. first attempt: white-space: nowrap on every .en-label (the re-shot filmstrip showed list labels pushed off screen)
+PASS  English summary heading labels are never split (390px and 320px)
+        lines per label · 390px: Symptom intake summary=1, Red flags=1 · 320px: Symptom intake summary=1, Red flags=1
+FAIL  no English summary label spills out of its own box (390px and 320px)
+        390px: Chest pain or pressure [emergency] | Severe difficulty breathing [emergency] · 320px: Symptom intake summary | Chest pain or pressure [emergency] | Severe difficulty breathing [emergency]

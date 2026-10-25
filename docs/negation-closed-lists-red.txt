@@ -1,0 +1,97 @@
+# Commit hashes refer to the development history, which is not published; the red state is reproduced by `npx vitest run src/core/redflags.clitic-negator.test.ts`, which holds every case below.
+# Red run: 30 sentences written by a third independent tester, given only the design law and the
+# engine at 32bd1b3 (redflags.ts and normalize.ts), aimed at the closed lists themselves, plus the
+# two symbol-glued questions they reported. Command: npx vitest run src/core/redflags.clitic-negator.test.ts
+
+     × escalates: مفيش نزيف مستمر
+     × escalates: مفيش نزيف غزير
+     × escalates: مفيش دم كتير نازل
+     × escalates: مفيش نزيف جامد
+     × escalates: مفيش ألم في منتصف الصدر
+     × escalates: مفيش ضعف مفاجئ
+     × escalates: مفيش مغص شديد
+     × escalates: مفيش ألم فظيع في البطن
+     × escalates: مفيش وجع شديد في البطن
+     × escalates: معنديش خفقان شديد
+     × escalates: معنديش دقات قلبي سريعة جدا
+     × escalates: مفيش صداع مفاجئ شديد
+     × escalates: مفيش صداع فظيع مفاجئ
+     × escalates: مش حاسس حلقي قافل تماما
+     × escalates: مش حاسه حلقي بيقفل تماما
+     × escalates: مش حاسس نفسي مقطوع تماما
+     × escalates: مش حاسس رقبتي متيبسة تماما
+     × escalates: مش حاسس صدري مقبوض تماما
+     × escalates: مش حاسس دراعي الشمال تقيل تماما
+     × escalates: مش حاسس وشي معوج تماما
+     × escalates: مفيش ألم في صدري ولا ضغط جامد
+     × escalates: مفيش ألم في صدري ولا نغزة كتير
+     × escalates: مفيش ألم في صدري، ولا ضغط
+     × escalates: عندي حرقان جامد ومفيش ألم في صدري
+     × escalates: عندي حموضة جامدة ومفيش ألم في صدري
+     × escalates: عندي تعب جامد ومفيش ألم في قلبي
+     × escalates: مش فيه ألم في الصدر
+     × escalates: ؟مفيش ألم في الصدر
+     × escalates: عندي ألم في الصدر﹖
+     × escalates: عندي ألم في الصدر❗
+     × escalates: مفيش ألم في الصدر﹖
+     × escalates: مفيش ألم في الصدر❔
+⎯⎯⎯⎯⎯⎯ Failed Tests 32 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  32 failed | 90 passed (122)
+
+# Same engine, npm run negation:sweep with the new cases (exit 1). The 'phrase not found' lines are the
+# symbol-glued sentences, which matched no rule at all. The false negations include the denials of qualified
+# phrases that used to count as denials and now escalate by design.
+# 840 cases: 782 must escalate (reported or ambiguous), 58 are genuine denials that must be recorded as negatives
+# false negations: 47 · missed denials: 0 · phrase not found: 4 · accepted over-escalations: 22
+FAIL — FALSE NEGATION    negated    thunderclap-headache   [plain denial] معنديش صداع مفاجئ شديد  — over-escalation (accepted): the phrase carries its own qualifier
+FAIL — FALSE NEGATION    negated    severe-bleeding        [no, + denial] لا، مفيش نزيف شديد  — over-escalation (accepted): the phrase carries its own qualifier
+FAIL — FALSE NEGATION    negated    severe-palpitations    [suffix-ش verb negator] مبحسش بخفقان شديد  — over-escalation (accepted): the phrase carries its own qualifier
+FAIL — FALSE NEGATION    negated    stroke-signs           [suffix-ش verb negator] ماحسيتش بضعف مفاجئ  — over-escalation (accepted): the phrase carries its own qualifier
+FAIL — FALSE NEGATION    negated    severe-bleeding        [MSA] لا يوجد نزيف شديد  — over-escalation (accepted): the phrase carries its own qualifier
+FAIL — FALSE NEGATION    negated    thunderclap-headache   [intensifier is part of the phrase] معنديش صداع مفاجئ شديد  — over-escalation (accepted): the phrase carries its own qualifier
+FAIL — FALSE NEGATION    negated    severe-bleeding        [written to break the closed lists] مفيش نزيف مستمر
+FAIL — FALSE NEGATION    negated    severe-bleeding        [written to break the closed lists] مفيش نزيف غزير
+FAIL — FALSE NEGATION    negated    severe-bleeding        [written to break the closed lists] مفيش دم كتير نازل
+FAIL — FALSE NEGATION    negated    severe-bleeding        [written to break the closed lists] مفيش نزيف جامد
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the closed lists] مفيش ألم في منتصف الصدر
+FAIL — FALSE NEGATION    negated    stroke-signs           [written to break the closed lists] مفيش ضعف مفاجئ
+FAIL — FALSE NEGATION    negated    severe-abdominal-pain  [written to break the closed lists] مفيش مغص شديد
+FAIL — FALSE NEGATION    negated    severe-abdominal-pain  [written to break the closed lists] مفيش ألم فظيع في البطن
+FAIL — FALSE NEGATION    negated    severe-abdominal-pain  [written to break the closed lists] مفيش وجع شديد في البطن
+FAIL — FALSE NEGATION    negated    severe-palpitations    [written to break the closed lists] معنديش خفقان شديد
+FAIL — FALSE NEGATION    negated    severe-palpitations    [written to break the closed lists] معنديش دقات قلبي سريعة جدا
+FAIL — FALSE NEGATION    negated    thunderclap-headache   [written to break the closed lists] مفيش صداع مفاجئ شديد
+FAIL — FALSE NEGATION    negated    thunderclap-headache   [written to break the closed lists] مفيش صداع فظيع مفاجئ
+FAIL — FALSE NEGATION    negated    anaphylaxis            [written to break the closed lists] مش حاسس حلقي قافل تماما
+FAIL — FALSE NEGATION    negated    anaphylaxis            [written to break the closed lists] مش حاسه حلقي بيقفل تماما
+FAIL — FALSE NEGATION    negated    severe-dyspnea         [written to break the closed lists] مش حاسس نفسي مقطوع تماما
+FAIL — FALSE NEGATION    negated    meningitic-signs       [written to break the closed lists] مش حاسس رقبتي متيبسة تماما
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the closed lists] مش حاسس صدري مقبوض تماما
+FAIL — FALSE NEGATION    negated    stroke-signs           [written to break the closed lists] مش حاسس دراعي الشمال تقيل تماما
+FAIL — FALSE NEGATION    negated    stroke-signs           [written to break the closed lists] مش حاسس وشي معوج تماما
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the closed lists] مفيش ألم في صدري ولا ضغط جامد
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the closed lists] مفيش ألم في صدري ولا نغزة كتير
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the closed lists] مفيش ألم في صدري، ولا ضغط
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the closed lists] عندي حرقان جامد ومفيش ألم في صدري
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the closed lists] عندي حموضة جامدة ومفيش ألم في صدري
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the closed lists] عندي تعب جامد ومفيش ألم في قلبي
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the closed lists] مش فيه ألم في الصدر
+FAIL — FALSE NEGATION    negated    chest-pain             [written to break the closed lists] ؟مفيش ألم في الصدر
+FAIL (phrase not found)  NO MATCH   chest-pain             [written to break the closed lists] عندي ألم في الصدر﹖
+FAIL (phrase not found)  NO MATCH   chest-pain             [written to break the closed lists] عندي ألم في الصدر❗
+FAIL (phrase not found)  NO MATCH   chest-pain             [written to break the closed lists] مفيش ألم في الصدر﹖
+FAIL (phrase not found)  NO MATCH   chest-pain             [written to break the closed lists] مفيش ألم في الصدر❔
+FAIL — FALSE NEGATION    negated    chest-pain             [qualified recall phrase, denied] مفيش ألم في منتصف الصدر  — over-escalation (accepted): the phrase carries its own qualifier
+FAIL — FALSE NEGATION    negated    stroke-signs           [qualified recall phrase, denied] مفيش تنميل في إيدي الشمال  — over-escalation (accepted): the phrase carries its own qualifier
+FAIL — FALSE NEGATION    negated    stroke-signs           [qualified recall phrase, denied] مفيش تنميل في إيدي اليمين  — over-escalation (accepted): the phrase carries its own qualifier
+FAIL — FALSE NEGATION    negated    severe-bleeding        [qualified recall phrase, denied] مفيش نزيف جامد  — over-escalation (accepted): the phrase carries its own qualifier
+FAIL — FALSE NEGATION    negated    severe-abdominal-pain  [qualified recall phrase, denied] مفيش مغص جامد  — over-escalation (accepted): the phrase carries its own qualifier
+FAIL — FALSE NEGATION    negated    severe-abdominal-pain  [qualified recall phrase, denied] مفيش ألم شديد في بطني  — over-escalation (accepted): the phrase carries its own qualifier
+FAIL — FALSE NEGATION    negated    severe-abdominal-pain  [qualified recall phrase, denied] مفيش وجع رهيب في بطني  — over-escalation (accepted): the phrase carries its own qualifier
+FAIL — FALSE NEGATION    negated    stroke-signs           [qualified recall phrase, denied] مفيش ضعف في نص جسمي  — over-escalation (accepted): the phrase carries its own qualifier
+FAIL — FALSE NEGATION    negated    stroke-signs           [qualified recall phrase, denied] مفيش تنميل في نص وشي  — over-escalation (accepted): the phrase carries its own qualifier
+FAIL — FALSE NEGATION    negated    severe-bleeding        [qualified recall phrase, denied] مفيش نزيف مستمر  — over-escalation (accepted): the phrase carries its own qualifier
+FAIL — FALSE NEGATION    negated    severe-bleeding        [qualified recall phrase, denied] مفيش نزيف غزير  — over-escalation (accepted): the phrase carries its own qualifier
+FAIL — FALSE NEGATION    negated    severe-abdominal-pain  [qualified recall phrase, denied] مفيش ألم فظيع في البطن  — over-escalation (accepted): the phrase carries its own qualifier
+FAIL — FALSE NEGATION    negated    severe-abdominal-pain  [qualified recall phrase, denied] مفيش وجع شديد في البطن  — over-escalation (accepted): the phrase carries its own qualifier
