@@ -117,6 +117,19 @@ describe('advance — pertinent negatives', () => {
       session.pertinentNegatives.filter((h) => h.ruleId === 'chest-pain'),
     ).toHaveLength(1);
   });
+
+  it('remembers every answer that denied it, exactly as typed', () => {
+    const { session } = run([
+      'كحة ومفيش ألم في الصدر',
+      '  لا، مفيش ألم في الصدر  ',
+    ]);
+    expect(session.pertinentNegatives[0]?.sources).toEqual([
+      { stepId: 'chief-complaint', answer: 'كحة ومفيش ألم في الصدر' },
+      // The stored answer, which is the string the scan read.
+      { stepId: 'onset', answer: 'لا، مفيش ألم في الصدر' },
+    ]);
+    expect(session.pertinentNegatives[0]?.sources[1]?.answer).toBe(session.answers['onset']);
+  });
 });
 
 describe('advance — edge cases', () => {

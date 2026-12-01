@@ -566,6 +566,13 @@ body {
   margin-block-start: 1rem;
 }
 
+/* The words behind a denial wear the same rule as the quoted answers. */
+.summary .denial-quote {
+  margin: 0.15rem 0 0;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 3px solid var(--border);
+}
+
 .summary-actions {
   margin-block-start: 1rem;
   display: flex;

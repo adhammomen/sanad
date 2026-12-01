@@ -18,6 +18,7 @@ import {
   type SessionStatus,
 } from './intake';
 import type { ParsedDuration } from './parse';
+import { quoteExcerpt, type QuoteExcerpt } from './quote';
 import type { RedFlagHit } from './redflags';
 
 export interface SummaryField {
@@ -31,13 +32,26 @@ export interface SummaryField {
   parsedAr: string | null;
 }
 
+/** The patient's words behind a denial, from one answer. */
+export interface DenialQuote extends QuoteExcerpt {
+  stepId: IntakeStepId;
+}
+
+/** A denied red flag, with the words that denied it. Never empty. */
+export interface SummaryNegative extends RedFlagHit {
+  quotes: DenialQuote[];
+}
+
 export interface ClinicalSummary {
   status: SessionStatus;
   fields: SummaryField[];
   /** Escalating hits that ended the intake (empty unless escalated). */
   redFlags: RedFlagHit[];
-  /** Red-flag symptoms the patient explicitly denied. */
-  pertinentNegatives: RedFlagHit[];
+  /**
+   * Red-flag symptoms the patient explicitly denied, each with at least one
+   * quote. A denial with no quote on record is left out.
+   */
+  pertinentNegatives: SummaryNegative[];
 }
 
 const ARABIC_INDIC = '٠١٢٣٤٥٦٧٨٩';
@@ -81,6 +95,31 @@ export function formatSeverity(score: number): { en: string; ar: string } {
   return { en: `${score}/10`, ar: `${arabicDigits(score)} من ١٠` };
 }
 
+/**
+ * The hard rule for pertinent negatives: a denial is shown only with the
+ * patient's own words that produced it. A source counts only when the
+ * session still holds that answer, byte for byte, under the same step;
+ * the quote is then cut from that stored answer (see quote.ts), never from
+ * the hit. Identical answers are quoted once. A denial left with no quote
+ * is dropped from the summary entirely.
+ */
+function quotedNegatives(session: IntakeSession): SummaryNegative[] {
+  const out: SummaryNegative[] = [];
+  for (const { sources, ...hit } of session.pertinentNegatives) {
+    const quotes: DenialQuote[] = [];
+    const seen = new Set<string>();
+    for (const source of sources ?? []) {
+      const stored = session.answers[source.stepId];
+      if (typeof stored !== 'string' || stored.length === 0 || stored !== source.answer) continue;
+      if (seen.has(stored)) continue;
+      seen.add(stored);
+      quotes.push({ stepId: source.stepId, ...quoteExcerpt(stored, hit.ruleId) });
+    }
+    if (quotes.length > 0) out.push({ ...hit, quotes });
+  }
+  return out;
+}
+
 /** Build the structured summary from a session in any state. */
 export function buildSummary(session: IntakeSession): ClinicalSummary {
   const fields: SummaryField[] = INTAKE_STEPS.map((step) => {
@@ -107,8 +146,23 @@ export function buildSummary(session: IntakeSession): ClinicalSummary {
     status: session.status,
     fields,
     redFlags: session.redFlags,
-    pertinentNegatives: session.pertinentNegatives,
+    pertinentNegatives: quotedNegatives(session),
   };
+}
+
+/**
+ * A quote as printed: the patient's words in «», with an ellipsis outside
+ * them wherever words were left out. Shared by both renderers.
+ */
+export function formatQuote(quote: QuoteExcerpt): string {
+  return `«${quote.cutStart ? '… ' : ''}${quote.text}${quote.cutEnd ? ' …' : ''}»`;
+}
+
+/** The denials a renderer may print: those carrying at least one non-empty quote. */
+export function printableNegatives(summary: ClinicalSummary): SummaryNegative[] {
+  return summary.pertinentNegatives
+    .map((hit) => ({ ...hit, quotes: (hit.quotes ?? []).filter((q) => q.text.length > 0) }))
+    .filter((hit) => hit.quotes.length > 0);
 }
 
 const HEADER_AR = 'ملخص استقبال الأعراض';
@@ -153,10 +207,14 @@ export function renderSummaryText(summary: ClinicalSummary): string {
     lines.push('');
   }
 
-  if (summary.pertinentNegatives.length > 0) {
+  // Checked again here, not only in buildSummary: a summary assembled any
+  // other way still cannot print a denial without the patient's words.
+  const denials = printableNegatives(summary);
+  if (denials.length > 0) {
     lines.push('نفي صريح من المريض · Pertinent negatives (explicitly denied):');
-    for (const hit of summary.pertinentNegatives) {
+    for (const hit of denials) {
       lines.push(`  • ${hit.labelAr} · ${hit.labelEn} — denied`);
+      for (const quote of hit.quotes) lines.push(`      ${formatQuote(quote)}`);
     }
     lines.push('');
   }

@@ -12,7 +12,7 @@
  * Latin drug names or digits mid-sentence.
  */
 
-import type { ClinicalSummary } from '../core/summary';
+import { printableNegatives, type ClinicalSummary, type DenialQuote } from '../core/summary';
 import { el } from './dom';
 
 const HEADING_AR = 'ملخص استقبال الأعراض';
@@ -32,6 +32,22 @@ function enSpan(text: string): DocumentFragment {
   fragment.append(' · ');
   fragment.append(el('span', { class: 'en-label', lang: 'en', dir: 'ltr', text }));
   return fragment;
+}
+
+/**
+ * The patient's words under a denial, quoted like an answer. dir="auto"
+ * on the block lets an Arabic answer run right to left and a Latin one
+ * left to right, as for the answers above. The inner span deliberately has
+ * no dir of its own: dir="auto" skips descendants that carry one, so the
+ * block would find only «, … and » and fall back to left to right. The
+ * span's text is exactly the slice of the answer, nothing added.
+ */
+function denialQuote(quote: DenialQuote): HTMLElement {
+  return el('p', { class: 'denial-quote', dir: 'auto' }, [
+    `«${quote.cutStart ? '… ' : ''}`,
+    el('span', { class: 'patient-words', text: quote.text }),
+    `${quote.cutEnd ? ' …' : ''}»`,
+  ]);
 }
 
 export function renderSummary(summary: ClinicalSummary, headingId: string): HTMLElement {
@@ -75,15 +91,21 @@ export function renderSummary(summary: ClinicalSummary, headingId: string): HTML
   }
   children.push(list);
 
-  if (summary.pertinentNegatives.length > 0) {
+  // Only denials that carry the patient's words; see printableNegatives.
+  const denials = printableNegatives(summary);
+  if (denials.length > 0) {
     children.push(
       el('div', { class: 'summary-negatives' }, [
         el('h3', {}, ['نفي صريح من المريض', enSpan('Pertinent negatives')]),
         el(
           'ul',
           {},
-          summary.pertinentNegatives.map((hit) =>
-            el('li', {}, [hit.labelAr, enSpan(`${hit.labelEn} — denied`)]),
+          denials.map((hit) =>
+            el('li', {}, [
+              hit.labelAr,
+              enSpan(`${hit.labelEn} — denied`),
+              ...hit.quotes.map(denialQuote),
+            ]),
           ),
         ),
       ]),

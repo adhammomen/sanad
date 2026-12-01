@@ -229,6 +229,27 @@ describe('completing the intake', () => {
     expect(summary.textContent).toContain('٦ من ١٠');
   });
 
+  it('prints each denial with the words the patient typed, on screen and in the copy', async () => {
+    const writeClipboard = vi.fn(async (_text: string) => {});
+    const app = mount({ writeClipboard });
+    await app.ready;
+    const denial = 'عندي غثيان، ومفيش ألم في الصدر';
+    const answers = [...BENIGN_INTAKE.slice(0, 3), denial, ...BENIGN_INTAKE.slice(4)];
+    for (const answer of answers) await type(answer);
+
+    const item = $('#summary .summary-negatives li');
+    expect(item.textContent).toContain('ألم أو ضغط في الصدر');
+    expect(item.querySelector('.denial-quote .patient-words')?.textContent).toBe(denial);
+
+    [...root.querySelectorAll<HTMLButtonElement>('.summary-actions .btn')]
+      .find((b) => b.textContent?.includes('انسخ'))
+      ?.click();
+    await vi.waitFor(() => expect(writeClipboard).toHaveBeenCalledTimes(1));
+    expect(writeClipboard.mock.calls[0]?.[0]).toContain(
+      `Chest pain or pressure — denied\n      «${denial}»\n`,
+    );
+  });
+
   it('copies the plain-text summary for pasting into a chart note', async () => {
     const writeClipboard = vi.fn(async (_text: string) => {});
     const app = mount({ writeClipboard });

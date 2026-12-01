@@ -1,0 +1,36 @@
+# Commit hashes refer to the development history, which is not published; the red state is reproduced by running the four test files below against the parent tree of src/core/intake.ts, src/core/summary.ts, src/ui/summary-view.ts and src/ui/styles.css, with src/core/quote.ts and the tests from this change in place.
+# Red record for the denial-quote rule: a pertinent negative prints only with the patient's own words.
+# A. The parent tree at 6f3e12f0, which printed every denial as a bare label. 20 of 53 assertions failed; the 33 PASS lines are omitted, lines copied verbatim.
+     × remembers every answer that denied it, exactly as typed
+     × never prints a denial without a quote, across every genuine denial in the negation sweep
+     × never prints a quote that differs from the Arabic answer by a byte
+     × quotes an English answer byte for byte
+     × shows each answer that denied the same flag, once per distinct answer, in order
+     × suppresses a denial whose source answer is missing
+     × suppresses only the unquoted denial when another one is quoted
+     × never lets a renderer print a denial assembled without a quote
+     × is cut before the denial, keeping the denial clause and the words unaltered
+     × is cut after the denial, keeping the negator with the symptom
+     × is never cut at or under the limit
+     × a denied hit is the scan's hit plus its source, nothing else changed
+     × never shows a denial without a quote, across every genuine denial in the negation sweep
+     × shows an Arabic denial byte for byte, right to left by its own words
+     × shows an English answer byte for byte
+     × shows each answer that denied the same flag once, in order, under one denial
+     × does not show a denial whose source answer is missing
+     × never shows a denial assembled without a quote
+     × marks a shortened quote with an ellipsis outside the patient's words
+     × prints each denial with the words the patient typed, on screen and in the copy
+      Tests  20 failed | 33 passed (53)
+
+# B. Four wrong builds of this change, each required to turn at least one assertion red.
+## B1. src/core/summary.ts quotes normalizeArabic(answer) instead of the answer: 13 of 38 failed, among them
+     × never prints a quote that differs from the Arabic answer by a byte
+     × shows an Arabic denial byte for byte, right to left by its own words
+## B2. src/core/summary.ts quotes the lexicon phrase that fired instead of the answer: 14 of 38 failed, among them
+     × never prints a denial without a quote, across every genuine denial in the negation sweep
+     × prints each denial with the words the patient typed, on screen and in the copy
+## B3. renderSummaryText prints summary.pertinentNegatives without the quote check: 1 of 38 failed
+     × never lets a renderer print a denial assembled without a quote
+## B4. the quoted words carry dir="auto" of their own, so the block's dir="auto" skips them and falls back to left to right: 1 of 38 failed
+     × shows an Arabic denial byte for byte, right to left by its own words

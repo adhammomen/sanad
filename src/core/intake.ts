@@ -89,6 +89,24 @@ const REPROMPT_AR = 'معلش، مش وصلتني إجابة. ممكن تكتب 
 
 export type SessionStatus = 'active' | 'escalated' | 'complete';
 
+/** One answer that denied a red flag: the step it answered and its exact text. */
+export interface DenialSource {
+  stepId: IntakeStepId;
+  /**
+   * The answer exactly as stored in `answers` — the string the red-flag
+   * scan read, never its normalized form.
+   */
+  answer: string;
+}
+
+/**
+ * A red flag the patient denied, with every answer that denied it, in the
+ * order given. The summary prints a denial only together with these words.
+ */
+export interface PertinentNegative extends RedFlagHit {
+  sources: DenialSource[];
+}
+
 export interface IntakeSession {
   status: SessionStatus;
   /** Index into INTAKE_STEPS while status is 'active'. */
@@ -100,7 +118,7 @@ export interface IntakeSession {
   /** Escalating hits that ended the intake (empty unless escalated). */
   redFlags: RedFlagHit[];
   /** Explicitly denied red-flag symptoms, for the summary. */
-  pertinentNegatives: RedFlagHit[];
+  pertinentNegatives: PertinentNegative[];
 }
 
 export interface IntakeReply {
@@ -142,13 +160,25 @@ function buildEscalationMessage(hits: RedFlagHit[]): string {
   );
 }
 
-function mergeNegatives(existing: RedFlagHit[], incoming: RedFlagHit[]): RedFlagHit[] {
-  const seen = new Set(existing.map((h) => h.ruleId));
+/**
+ * One entry per denied rule. A rule denied again in a later answer keeps its
+ * first hit and gains that answer as a further source; nothing is mutated.
+ */
+function mergeNegatives(
+  existing: PertinentNegative[],
+  incoming: RedFlagHit[],
+  source: DenialSource,
+): PertinentNegative[] {
   const merged = [...existing];
   for (const hit of incoming) {
-    if (seen.has(hit.ruleId)) continue;
-    seen.add(hit.ruleId);
-    merged.push(hit);
+    const at = merged.findIndex((n) => n.ruleId === hit.ruleId);
+    if (at === -1) {
+      merged.push({ ...hit, sources: [source] });
+      continue;
+    }
+    const known = merged[at]!;
+    if (known.sources.some((s) => s.stepId === source.stepId && s.answer === source.answer)) continue;
+    merged[at] = { ...known, sources: [...known.sources, source] };
   }
   return merged;
 }
@@ -185,7 +215,10 @@ export function advance(session: IntakeSession, rawText: string): AdvanceResult 
   const next: IntakeSession = {
     ...session,
     answers: { ...session.answers, [step.id]: text },
-    pertinentNegatives: mergeNegatives(session.pertinentNegatives, negated),
+    pertinentNegatives: mergeNegatives(session.pertinentNegatives, negated, {
+      stepId: step.id,
+      answer: text,
+    }),
     onset: step.id === 'onset' ? parseDuration(normalized) : session.onset,
     severityScore:
       step.id === 'severity' ? parseSeverity(normalized) : session.severityScore,

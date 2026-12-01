@@ -48,7 +48,20 @@ const BENIGN_INTAKE = [
   'بآخد حديد بس، ومفيش حساسية من أدوية',
 ];
 
-const ESCALATING_COMPLAINT = 'حاسس بألم جامد في صدري وضيق في النفس من ساعة';
+/**
+ * An intake whose summary carries pertinent negatives: one flag denied in
+ * two different answers (so it carries two quotes), one more in a third.
+ */
+const DENYING_INTAKE = [
+  'عندي كحة ناشفة ومزعجة',
+  'بقالي يومين',
+  '٤ من ١٠',
+  'عندي رشح، ومفيش ألم في الصدر ولا ضيق في النفس',
+  'لا، مفيش ألم في الصدر',
+  'مش باخد أدوية',
+];
+
+const ESCALATING_COMPLAINT ='حاسس بألم جامد في صدري وضيق في النفس من ساعة';
 
 async function answer(page: Page, text: string): Promise<void> {
   const before = await page.locator('.transcript li').count();
@@ -121,7 +134,19 @@ async function main(): Promise<void> {
     await alarm.waitForSelector('#summary:not([hidden])');
     await alarm.screenshot({ path: resolve(OUT_DIR, 'ui-escalation-light.png') });
 
-    console.log(`Wrote 3 screenshots to ${OUT_DIR}`);
+    // 4. The pertinent negatives, each with the patient's words under it.
+    // The summary scrolls inside the shell, so bring the block into view
+    // the way a reader scrolling down would, rather than unrolling the page.
+    const denied = await context.newPage();
+    await open(denied, 'light');
+    for (const text of DENYING_INTAKE) await answer(denied, text);
+    await denied.waitForSelector('#summary:not([hidden]) .summary-negatives .denial-quote');
+    await denied.evaluate(() =>
+      document.querySelector('.summary-negatives')?.scrollIntoView({ block: 'center' }),
+    );
+    await denied.screenshot({ path: resolve(OUT_DIR, 'ui-summary-negatives-light.png') });
+
+    console.log(`Wrote 4 screenshots to ${OUT_DIR}`);
   } finally {
     await browser.close();
     await server.httpServer.close();
